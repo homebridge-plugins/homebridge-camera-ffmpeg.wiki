@@ -1,9 +1,7 @@
 Please share your tested configurations at here.
 This works for me, it's for a Doorbird Video Doorbell, which I think uses the same hardware or at least same connection method as a Axis IP camera.
 
-
-"platforms": [ 
-
+    "platforms": [ 
     {
     "platform": "Camera-ffmpeg",
     "cameras": [
