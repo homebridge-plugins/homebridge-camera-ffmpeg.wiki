@@ -6,7 +6,7 @@ This "sort of" works. I am currently running this on a Raspberry Pi Model B. The
 
 DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
 
-"platforms": [{
+`"platforms": [{
   		"platform": "Camera-ffmpeg",
   		"cameras": [
     		{
@@ -47,7 +47,7 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
       		}
     		}
   	]
-	}
+	}]`
 
 # Doorbird Video Doorbell
 
