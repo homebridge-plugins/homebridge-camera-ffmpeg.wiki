@@ -4,9 +4,9 @@ Please share your tested configurations at here.
 
 This "sort of" works. I am currently running this on a Raspberry Pi Model B. The clips on the homescreen update but I can never get a live stream to start. This may just be due to other issues with my setup. I am using the low quality stream (stream=1) but the HD stream can be accessed by changing the 1 to a 0. I am also having the DVR send motion emails to the smtpsensor plugin. This triggers a motion sensor for the area and immediately sends a homekit notification with a clip from the camera.
 
-### DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
+DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
 
-{
+"platforms": [{
   		"platform": "Camera-ffmpeg",
   		"cameras": [
     		{
