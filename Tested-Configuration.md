@@ -4,7 +4,8 @@ Please share your tested configurations at here.
 
 This config also "sort of" works. Images update but no streaming works running on Raspberry Pi Model B
 
-`{
+`
+{
                 "name": "D-Link Camera",
                 "videoConfig": {
                 "source": "-r 1 -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
