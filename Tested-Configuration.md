@@ -1,5 +1,21 @@
 Please share your tested configurations at here.
 
+#D-Link ip camera (932L)
+
+This config also "sort of" works. Images update but no streaming works running on Raspberry Pi Model B
+
+`{
+                "name": "D-Link Camera",
+                "videoConfig": {
+                "source": "-r 1 -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
+                "stillImageSource": "-f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
+                "maxStreams": 2,
+                "maxWidth": 352,
+                "maxHeight": 288,
+                "maxFPS": 1
+                }},
+`
+
 #Generic Chinese DVR (Anran DVR)
 
 This "sort of" works. I am currently running this on a Raspberry Pi Model B. The clips on the homescreen update but I can never get a live stream to start. This may just be due to other issues with my setup. I am using the low quality stream (stream=1) but the HD stream can be accessed by changing the 1 to a 0. Each channel is a different camera attached to the DVR. I am also having the DVR send motion emails to the smtpsensor plugin. This triggers a motion sensor for the area and immediately sends a homekit notification with a clip from the camera.
