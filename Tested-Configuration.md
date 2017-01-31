@@ -139,7 +139,7 @@ For the PI 3 I ended up using profile 2.
 
 rtsp://username:password@IPAddress:554/profile2/media.smp
 
-If you don't use the HD quality profile 5 or don't need/want higher frame rates when using it then you can experiment with WDR on or OFF for your setup.
+If you don't use the HD quality profile 5 or don't need/want higher frame rates when using it then you can experiment with WDR ON or OFF for your setup.
 
 There are also other profiles to try:
 rtsp://username:password@IPAddress:554/profile3/media.smp
