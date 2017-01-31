@@ -2,18 +2,18 @@ Please share your tested configurations at here.
 
 #D-Link ip camera (932L)
 
-This config also "sort of" works. Images update but no streaming works running on Raspberry Pi Model B
+Works on Mac Mini core i5
 
 `
 
                 "name": "D-Link Camera",
                 "videoConfig": {
-                "source": "-r 1 -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
+                "source": "-re -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi  -i http://admin:password@10.0.1.101/audio.cgi",
                 "stillImageSource": "-f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
                 "maxStreams": 2,
-                "maxWidth": 352,
-                "maxHeight": 288,
-                "maxFPS": 1
+                "maxWidth": 640,
+                "maxHeight": 480,
+                "maxFPS": 30
                 }},
 `
 
@@ -30,40 +30,23 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
     		{  
       		"name": "Outside Front",
       		"videoConfig": {
-        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=3&stream=1.sdp",
+        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=1&stream=0.sdp?real_stream--rtp-caching=100",
+                "stillImageSource": "-re -i rtsp://10.0.1.93:554/user=admin&XXXXX=m521555257&channel=1&stream=1.sdp?real_stream--rtp-caching=100",
         	"maxStreams": 2,
-        	"maxWidth": 352,
-        	"maxHeight": 288,
-        	"maxFPS": 1
+        	"maxWidth": 1280,
+        	"maxHeight": 720,
+        	"maxFPS": 50
       		}},
 		{
       		"name": "Outside Rear",
       		"videoConfig": {
-        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXX&channel=4&stream=1.sdp",
+        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=2&stream=0.sdp?real_stream--rtp-caching=100",
+                "stillImageSource": "-re -i rtsp://10.0.1.93:554/user=admin&XXXXX=m521555257&channel=2&stream=1.sdp?real_stream--rtp-caching=100",
         	"maxStreams": 2,
-        	"maxWidth": 352,
-        	"maxHeight": 288,
-        	"maxFPS": 1
-      		}},
-		{
-      		"name": "Outside Left",
-      		"videoConfig": {
-        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXX&channel=2&stream=1.sdp",
-        	"maxStreams": 2,
-        	"maxWidth": 352,
-        	"maxHeight": 288,
-        	"maxFPS": 1
-      		}},
-		{
-      		"name": "Outside Right",
-      		"videoConfig": {
-        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXX&channel=1&stream=1.sdp",
-        	"maxStreams": 2,
-        	"maxWidth": 352,
-        	"maxHeight": 288,
-        	"maxFPS": 1
+        	"maxWidth": 1280,
+        	"maxHeight": 720,
+        	"maxFPS": 50
       		}
-    		}
   	]
 	}]`
 
