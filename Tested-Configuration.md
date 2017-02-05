@@ -101,38 +101,34 @@ This works for me, it's for a Doorbird Video Doorbell, which I think uses the sa
 
 # Raspberry PI 2 ( Jessie ) and Vivotek IP Camera ( CC-8130 )
 
-Video playback is choppy.
-
-### Additional packages/steps
-
-    sudo apt-get install libav-tools
-    cd /usr/bin && ln -s avconv ffmpeg
+To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG to work more or less reliably.
+https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 
 ### Camera Settings
 
-    the settings for Media->Video->Stream 1 to
-      H.264
-      Frame Size 640*400
-      Maximum frame rate 5
-      Intra Frame Period 1/4S
-      Video Quality: Good
-      Maximum bit rate 10 Mbps
+    the settings for Media->Video->Stream 2 to
+      JPEG
+      Frame Size 1280x800
+      Maximum frame rate 30
+      Video Quality: Fixed
+      Video Quality: Excellent
+      Maximum bit rate 40 Mbps
 
 ### config.json
 
     "platform": "Camera-ffmpeg",
     "cameras": [
-    {
+{
       "name": "Office Camera",
       "videoConfig": {
-        "source": "-re -i rtsp://192.168.1.98/live.sdp",
+        "source": "-re -i http://login:password@192.168.1.98/video2.mjpg",
         "stillImageSource": "-f mjpeg -i http://login:password@192.168.1.98/cgi-bin/viewer/video.jpg",
         "maxStreams": 2,
-        "maxWidth": 640,
-        "maxHeight": 480,
-        "maxFPS": 5
+        "maxWidth": 1920,
+        "maxHeight": 1080,
+        "maxFPS": 30
       }
-    }
+    },
     ]
     }
 
