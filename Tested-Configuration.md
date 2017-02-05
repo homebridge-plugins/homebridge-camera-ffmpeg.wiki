@@ -118,7 +118,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 
     "platform": "Camera-ffmpeg",
     "cameras": [
-{
+    {
       "name": "Office Camera",
       "videoConfig": {
         "source": "-re -i http://login:password@192.168.1.98/video2.mjpg",
@@ -132,7 +132,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
     ]
     }
 
-# Raspberry PI 2 ( Jessie ) and IP Webcam running a an older Samsung Smartphone
+# Raspberry PI 2 ( Jessie ) and IP Webcam running on an older Samsung Smartphone
 
 To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG to work more or less reliably.
 https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
@@ -146,7 +146,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 
     "platform": "Camera-ffmpeg",
     "cameras": [
-{
+    {
       "name": "Front Porch Camera",
       "videoConfig": {
         "source": "-f mjpeg -i http://alice:8080/video",
