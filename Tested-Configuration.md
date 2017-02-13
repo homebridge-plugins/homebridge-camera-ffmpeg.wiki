@@ -1,5 +1,28 @@
 Please share your tested configurations at here.
 
+# Ubiquiti AirCam (Generation 1, firmware v3.1.4.39), RPi 3
+Working without Ubiquiti NVR (running software UniFi Video), available on [Ubiquiti site] (https://www.ubnt.com/download/unifi-video/) or via a direct RTSP connection to camera (older firmware, via ffmpeg).
+
+Using https://github.com/legotheboss/homebridge-camera-ffmpeg-omx fork for RPi 3 support.
+
+## config.json
+```json
+{
+	"name": "Driveway",
+	"videoConfig": {
+		"source": "-rtsp_transport http -re -i rtsp://domain:port/4a1baa33-31a8-52f3-5524-12345aa111a7_0",
+		"maxStreams": 2,
+		"maxWidth": 1270,
+		"maxHeight": 720,
+		"maxFPS": 15
+	}
+}
+```
+### Notes:
+- The RTSP stream can come from cameras or UniFi Video server (probably from the NVR too). 
+- Works remotely if you have Apple TV 4/iPad setup as a homekit hub.
+- Running homebridge on Raspberry Pi 3
+
 # Sannce 1080P IP Cameras
 Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://www.amazon.ca/gp/product/B01ABRSM8S/ref=oh_aui_detailpage_o09_s00?ie=UTF8&psc=1) (Model POE-1080P-4CH)
 
@@ -25,8 +48,6 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 - I found that the quality of the stream would suffer when multiple devices were streaming straight from the cameras/NVR, so I've set up an [RTSP proxy](http://www.live555.com/proxyServer/) on the same machine running `homebridge-camera-ffmpeg`
 - I'm running `homebridge-camera-ffmpeg` and its own instance of `homebridge` in a docker container using the [`marcoraddatz/homebridge`](https://hub.docker.com/r/marcoraddatz/homebridge/) image.
 	- This required installing ffmpeg from the `jessie-backports` apt source inside the container.
-
-
 
 #D-Link ip camera (932L)
 
