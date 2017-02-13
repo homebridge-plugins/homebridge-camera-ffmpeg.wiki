@@ -21,7 +21,8 @@ Using https://github.com/legotheboss/homebridge-camera-ffmpeg-omx fork for RPi 3
 ### Notes:
 - The RTSP stream can come from cameras or UniFi Video server (probably from the NVR too). 
 - Works remotely if you have Apple TV 4/iPad setup as a homekit hub.
-- Running homebridge on Raspberry Pi 3
+- Running homebridge on Raspberry Pi 3.
+- Streaming startup takes ~10s, thumbnails get generated automatically.
 
 # Sannce 1080P IP Cameras
 Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://www.amazon.ca/gp/product/B01ABRSM8S/ref=oh_aui_detailpage_o09_s00?ie=UTF8&psc=1) (Model POE-1080P-4CH)
