@@ -1,5 +1,20 @@
 Please share your tested configurations at here.
 
+# IP Webcam App by Pavel Khlebovich
+Working through http
+## config.json
+```json
+{
+                "name": "Bedroom",
+                "videoConfig": {
+                "source": "http://src/video",
+                "stillImageSource": "http://src/shot.jpg",
+                "maxStreams": 2,
+                "maxWidth": 640,
+                "maxHeight": 480,
+                "maxFPS": 30
+                }},
+```
 # Ubiquiti AirCam (Generation 1, firmware v3.1.4.39), RPi 3
 Working without Ubiquiti NVR (running software UniFi Video), available on [Ubiquiti site] (https://www.ubnt.com/download/unifi-video/) or via a direct RTSP connection to camera (older firmware, via ffmpeg).
 
