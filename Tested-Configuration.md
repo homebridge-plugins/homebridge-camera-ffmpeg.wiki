@@ -237,3 +237,27 @@ rtsp://username:password@IPAddress:554/profile6/media.smp
                 }
           ]
         }
+
+# Pelco cameras
+Working through RTSP
+
+Pelco cameras have two streams `rtsp//camera-ip/stream1` and `rtsp//camera-ip/stream2` In my example below I use a Sarix Pro IBP519 and use the second stream from the camera. I have configured the stream to be 640x480 and 12ips but in the config.json you see that I use 30ips and this is that HomeBridge working this way.  
+
+## config.json
+```json
+	"platforms": [{
+		"platform": "Camera-ffmpeg",
+		"cameras": [{
+			"name": "Baksidan",
+			"videoConfig": {
+				"source": "-re -i rtsp://192.168.5.34/stream2",
+				"stillImageSource": "-i http://192.168.5.34/jpeg",
+				"maxStreams": 2,
+				"maxWidth": 640,
+				"maxHeight": 480,
+				"maxFPS": 30
+			}
+		}]
+	}]
+}
+```
