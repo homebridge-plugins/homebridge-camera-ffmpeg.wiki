@@ -136,7 +136,29 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
   	]
 	}]`
 
-# Doorbird Video Doorbell
+# Doorbird Video Doorbell - Full
+
+This is a more complete set of settings for the Doorbird Video Doorbell based on the latest API and specs. The Doorbird video camera is 720p, capable of up to 15fps. Doorbird supports at most one live connection at a time currently. These settings use RTSP for speed / efficiency, but you can switch to HTTP if you prefer, though I wouldn't expect most people to want / need to. RTSP tends to be the standard for IP cameras.
+
+    "platforms": [ 
+    {
+    "platform": "Camera-ffmpeg",
+    "cameras": [
+      {
+      "name": "Doorbird Camera",
+      "videoConfig": {
+        "source": "-re -i rtsp://<username>:<password>@<doorbird_ip>:554/mpeg/media.amp",
+        "stillImageSource": "-i http://<username>:<password>@<doorbird_ip>/bha-api/image.cgi",
+        "maxStreams": 1,
+        "maxWidth": 1280,
+        "maxHeight": 720,
+        "maxFPS": 15
+      }
+     }
+    ]
+    }
+
+# Doorbird Video Doorbell - Basic
 
 This works for me, it's for a Doorbird Video Doorbell, which I think uses the same hardware or at least same connection method as a Axis IP camera.
 
