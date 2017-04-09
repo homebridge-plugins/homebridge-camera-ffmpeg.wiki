@@ -103,7 +103,7 @@ Works on Mac Mini core i5
                 }},
 `
 
-#Generic Chinese DVR (Anran DVR)
+# Generic Chinese DVR (Anran DVR)
 
 This works perfectly with a properly powered computer (my Mac mini i5). I am also having the DVR send motion emails to the smtpsensor plugin. This triggers a motion sensor for the area and immediately sends a homekit notification with a clip from the camera.
 
