@@ -26,7 +26,7 @@ To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG 
   "platform": "Camera-ffmpeg",
   "cameras": [
     {
-      "name": "Crib Camera",
+      "name": "Veskys Camera",
       "videoConfig": {
         "source": "-rtsp_transport tcp -i rtsp://admin:PASSWORD@IPADDRESS:10554/tcp/av0_0 -map 0",
         "stillImageSource": "-i http://IPADDRESS:81/snapshot.cgi?user=admin&pwd=PASSWORD",
@@ -39,7 +39,7 @@ To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG 
   ]
 }
 ```
-### Notes: Replace IPADDRESS, PASSWORD with your data
+### Notes: Replace IPADDRESS, PASSWORD with your data. I could not get this working with RPi and ffmpeg-omx, but working successfully on a macOS installation
 
 
 # IP Webcam App by Pavel Khlebovich
