@@ -19,6 +19,27 @@ To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG 
 ```
 ### Notes: Replace IPADDRESS:PORT, ADMIN, PASSWORD with your data
 
+# VESKYS 720P Tilt / Pan, ([example](http://www.ebay.com/itm/292036336237?_trksid=p2060353.m2749.l2649&ssPageName=STRK%3AMEBIDX%3AIT))
+## config.json
+```json
+{
+  "platform": "Camera-ffmpeg",
+  "cameras": [
+    {
+      "name": "Crib Camera",
+      "videoConfig": {
+        "source": "-rtsp_transport tcp -i rtsp://admin:PASSWORD@IPADDRESS:10554/tcp/av0_0 -map 0",
+        "stillImageSource": "-i http://IPADDRESS:81/snapshot.cgi?user=admin&pwd=PASSWORD",
+        "maxStreams": 2,
+        "maxWidth": 1280,
+        "maxHeight": 720,
+        "maxFPS": 30
+      }
+    }
+  ]
+}
+```
+### Notes: Replace IPADDRESS, PASSWORD with your data
 
 
 # IP Webcam App by Pavel Khlebovich
