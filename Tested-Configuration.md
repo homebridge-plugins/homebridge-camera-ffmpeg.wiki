@@ -356,14 +356,14 @@ This applies to the Y-Cam Cube HD1080 & Y-Cam Bullet HD1080. These are a few yea
 
 It may be worth mentioning, there are several streams available coming from the Y-Cam. This is by default and they are all on all the time. I tested them all, and had better image quality away from home using the RTSP MJPEG stream.
 
-RTSP H.264 stream:	rtsp://ip_address/live/0/h264.sdp
-RTSP MPEG4 stream:	rtsp://ip_address/live/0/mpeg4.sdp
-RTSP MJPEG stream:	rtsp://ip_address/live/0/mjpeg.sdp
-RTSP audio stream:	rtsp://ip_address/live/0/audio.sdp
-HTTP M3U8 stream:	http://ip_address/live/0/h264.m3u8
-HTTP MJPEG stream:	http://ip_address/live/0/mjpeg.jpg
-HTTP ASF stream:	http://ip_address/live/0/mpeg4.asf
-HTTP snapshot image:	http://ip_address/live/0/jpeg.jpg
++RTSP H.264 stream:	rtsp://ip_address/live/0/h264.sdp
++RTSP MPEG4 stream:	rtsp://ip_address/live/0/mpeg4.sdp
++RTSP MJPEG stream:	rtsp://ip_address/live/0/mjpeg.sdp
++RTSP audio stream:	rtsp://ip_address/live/0/audio.sdp
++HTTP M3U8 stream:	http://ip_address/live/0/h264.m3u8
++HTTP MJPEG stream:	http://ip_address/live/0/mjpeg.jpg
++HTTP ASF stream:	http://ip_address/live/0/mpeg4.asf
++HTTP snapshot image:	http://ip_address/live/0/jpeg.jpg
 
 ## config.json
 ```json
