@@ -348,3 +348,27 @@ Pelco cameras have two streams `rtsp//camera-ip/stream1` and `rtsp//camera-ip/st
 	}]
 }
 ```
+
+#Y-cam Cameras
+Working through RTSP
+
+This applies to the Y-Cam Cube HD1080 & Y-Cam Bullet HD1080. These are a few years old, not the current generation.  These cameras have 3 Streams; Primary, Secondary, and Mobile Stream. The Primary has higher resolution(image size) options. I have mine setup 1920x1080, 18 fps, MJPEG & JPEG Snapshot Quality set to 90. I enabled authentication, but this can be disabled. For the Preview image (stillImageSource) to work, I had to add the "-f mjpeg" to the stream. AWay from home, I get very good image/video quality.
+
+## config.json
+```json
+	"platforms": [{
+		"platform": "Camera-ffmpeg",
+		"cameras": [{
+			"name": "Y-Cam",
+			"videoConfig": {
+				"source": ""-rtsp_transport tcp -re -i rtsp://user:pass@ip:554/live/0/mjpeg.sdp",
+				"stillImageSource": "-f mjpeg -i http://user:pass@ip:554/live/0/mjpeg.jpg",
+				"maxStreams": 2,
+				"maxWidth": 1920,
+				"maxHeight": 1080,
+				"maxFPS": 30
+			}
+		}]
+	}]
+}
+```
