@@ -383,3 +383,28 @@ It may be worth mentioning, there are several streams available coming from the 
 	}]
 }
 ```
+# Amcrest Camera
+Working through RTSP
+
+Tested on IP2M-848E Dome Camera. However, most of Amcrest URLs are the same. 
+
+A PDF of the SDK (with Stream URLs) can be found here: https://support.amcrest.com/hc/en-us/article_attachments/215199368/AMCREST_HTTP_API_SDK_V2.10.pdf
+
+## config.json
+```json
+	"platforms": [{
+		"platform": "Camera-ffmpeg",
+		"cameras": [{
+			"name": "Amcrest",
+			"videoConfig": {
+				"source": "-rtsp_transport tcp -re -i rtsp://user:pass@ip/cam/realmonitor?channel=1&subtype=0",
+				"stillImageSource": "-i http://user:pass@ip:554/cgi-bin/snapshot.cgi",
+				"maxStreams": 2,
+				"maxWidth": 1280,
+				"maxHeight": 720,
+				"maxFPS": 30
+			}
+		}]
+	}]
+}
+```
