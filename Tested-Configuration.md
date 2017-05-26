@@ -383,28 +383,29 @@ It may be worth mentioning, there are several streams available coming from the 
 	}]
 }
 ```
-# Amcrest Camera
-Working through RTSP
+# Xiaomi Xiaofang (Small White Square) with Raspberry Pi 3 Model B
 
-Tested on IP2M-848E Dome Camera. However, most of Amcrest URLs are the same. 
+Note: I applied [Fang-Hacks](https://github.com/samtap/fang-hacks) to the camera to enable the RTSP stream.
 
-A PDF of the SDK (with Stream URLs) can be found here: https://support.amcrest.com/hc/en-us/article_attachments/215199368/AMCREST_HTTP_API_SDK_V2.10.pdf
+I also reduced the RTSP output to 720p which is helpful when your Wi-Fi link is not great.
 
 ## config.json
 ```json
-	"platforms": [{
-		"platform": "Camera-ffmpeg",
-		"cameras": [{
-			"name": "Amcrest",
-			"videoConfig": {
-				"source": "-rtsp_transport tcp -re -i rtsp://user:pass@ip/cam/realmonitor?channel=1&subtype=0",
-				"stillImageSource": "-i http://user:pass@ip:554/cgi-bin/snapshot.cgi",
-				"maxStreams": 2,
-				"maxWidth": 1280,
-				"maxHeight": 720,
-				"maxFPS": 30
-			}
-		}]
-	}]
+"platforms": [{
+"platform": "Camera-ffmpeg",
+ "cameras": [
+  {
+   "name": "Camera 1",
+   "videoConfig": {
+    "source": "-rtsp_transport tcp -i rtsp://ip-address/unicast",
+    "stillImageSource": "-i rtsp://ip-address/unicast -vframes 1 -r 1",
+    "maxStreams": 2,
+    "maxWidth": 720,
+    "maxHeight": 480,
+    "maxFPS": 10,
+    "vcodec": "h264_omx"
+   }
+  }
+ ]
 }
 ```
