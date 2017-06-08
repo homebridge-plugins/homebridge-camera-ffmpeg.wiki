@@ -216,6 +216,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
       Maximum bit rate 40 Mbps
 
 ### config.json
+```json
 {
     "platform": "Camera-ffmpeg",
     "cameras": [
@@ -231,7 +232,8 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
       }
     }
     ]
-    }
+}
+```
 
 # Raspberry PI 2 ( Jessie ) and IP Webcam running on an older Samsung Smartphone
 
@@ -244,6 +246,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
     Photo Resolution: 2048x1152
 
 ### config.json
+```json
 {
     "platform": "Camera-ffmpeg",
     "cameras": [
@@ -259,8 +262,8 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
       }
     }
     ]
-    }
-
+}
+```
 
 
 # Raspberry PI 3 and Samsung SNH-P6410BN - Samsung SmartCam (firmware 1.08)
