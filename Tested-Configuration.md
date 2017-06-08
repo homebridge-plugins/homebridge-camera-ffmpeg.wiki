@@ -169,8 +169,7 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
 
 This is a more complete set of settings for the Doorbird Video Doorbell based on the latest API and specs. The Doorbird video camera is 720p, capable of up to 15fps. Doorbird supports at most one live connection at a time currently. These settings use RTSP for speed / efficiency, but you can switch to HTTP if you prefer, though I wouldn't expect most people to want / need to. RTSP tends to be the standard for IP cameras. I would recommend looking at the [homebridge-doorbird plugin](https://github.com/brownad/homebridge-doorbird) as well to enable HomeKit doorbell integration on your Doorbird.
 ```json
-{
-   "platforms":[
+
       {
          "platform":"Camera-ffmpeg",
          "cameras":[
@@ -187,15 +186,13 @@ This is a more complete set of settings for the Doorbird Video Doorbell based on
             }
          ]
       }
-   ]
-}
+
 ```
 # Doorbird Video Doorbell - Basic
 
 This works for me, it's for a Doorbird Video Doorbell, which I think uses the same hardware or at least same connection method as a Axis IP camera.
 ```json
-{
-   "platforms":[
+
       {
          "platform":"Camera-ffmpeg",
          "cameras":[
@@ -211,8 +208,7 @@ This works for me, it's for a Doorbird Video Doorbell, which I think uses the sa
             }
          ]
       }
-   ]
-}
+
 ```
 # Raspberry PI 2 ( Jessie ) and Vivotek IP Camera ( CC-8130 )
 
@@ -349,8 +345,7 @@ Pelco cameras have two streams `rtsp//camera-ip/stream1` and `rtsp//camera-ip/st
 
 ## config.json
 ```json
-{
-   "platforms":[
+
       {
          "platform":"Camera-ffmpeg",
          "cameras":[
@@ -367,8 +362,7 @@ Pelco cameras have two streams `rtsp//camera-ip/stream1` and `rtsp//camera-ip/st
             }
          ]
       }
-   ]
-}
+
 ```
 
 # Y-cam Cameras
@@ -389,8 +383,7 @@ It may be worth mentioning, there are several streams available coming from the 
 
 ## config.json
 ```json
-{
-   "platforms":[
+
       {
          "platform":"Camera-ffmpeg",
          "cameras":[
@@ -407,8 +400,7 @@ It may be worth mentioning, there are several streams available coming from the 
             }
          ]
       }
-   ]
-}
+
 ```
 # Xiaomi Xiaofang (Small White Square) with Raspberry Pi 3 Model B
 
