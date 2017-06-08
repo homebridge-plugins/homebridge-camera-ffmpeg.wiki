@@ -111,7 +111,7 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 
 Works on Mac Mini core i5
 
-`
+```json
 {
                 "name": "D-Link Camera",
                 "videoConfig": {
@@ -122,7 +122,7 @@ Works on Mac Mini core i5
                 "maxHeight": 480,
                 "maxFPS": 30
                 }},
-`
+```
 
 # Generic Chinese DVR (Anran DVR)
 
@@ -130,7 +130,7 @@ This works perfectly with a properly powered computer (my Mac mini i5). I am als
 
 DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
 
-`
+```json
  {
   		"platform": "Camera-ffmpeg",  
   		"cameras": [  
@@ -155,12 +155,12 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
         	"maxFPS": 50
       		}}
   	]
-	}`
-
+	}
+```
 # Doorbird Video Doorbell - Full
 
 This is a more complete set of settings for the Doorbird Video Doorbell based on the latest API and specs. The Doorbird video camera is 720p, capable of up to 15fps. Doorbird supports at most one live connection at a time currently. These settings use RTSP for speed / efficiency, but you can switch to HTTP if you prefer, though I wouldn't expect most people to want / need to. RTSP tends to be the standard for IP cameras. I would recommend looking at the [homebridge-doorbird plugin](https://github.com/brownad/homebridge-doorbird) as well to enable HomeKit doorbell integration on your Doorbird.
-
+```json
     "platforms": [ 
     {
     "platform": "Camera-ffmpeg",
@@ -178,11 +178,11 @@ This is a more complete set of settings for the Doorbird Video Doorbell based on
      }
     ]
     }]
-
+```
 # Doorbird Video Doorbell - Basic
 
 This works for me, it's for a Doorbird Video Doorbell, which I think uses the same hardware or at least same connection method as a Axis IP camera.
-
+```json
     "platforms": [ 
     {
     "platform": "Camera-ffmpeg",
@@ -199,7 +199,7 @@ This works for me, it's for a Doorbird Video Doorbell, which I think uses the sa
      }
     ]
     }]
-
+```
 # Raspberry PI 2 ( Jessie ) and Vivotek IP Camera ( CC-8130 )
 
 To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG to work more or less reliably.
