@@ -112,7 +112,7 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 Works on Mac Mini core i5
 
 `
-
+{
                 "name": "D-Link Camera",
                 "videoConfig": {
                 "source": "-re -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi  -i http://admin:password@10.0.1.101/audio.cgi",
@@ -131,7 +131,7 @@ This works perfectly with a properly powered computer (my Mac mini i5). I am als
 DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
 
 `
- 
+ {
   		"platform": "Camera-ffmpeg",  
   		"cameras": [  
     		{  
@@ -153,9 +153,9 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
         	"maxWidth": 1280,
         	"maxHeight": 720,
         	"maxFPS": 50
-      		}
+      		}}
   	]
-	}]`
+	}`
 
 # Doorbird Video Doorbell - Full
 
@@ -177,7 +177,7 @@ This is a more complete set of settings for the Doorbird Video Doorbell based on
       }
      }
     ]
-    }
+    }]
 
 # Doorbird Video Doorbell - Basic
 
@@ -198,7 +198,7 @@ This works for me, it's for a Doorbird Video Doorbell, which I think uses the sa
       }
      }
     ]
-    }
+    }]
 
 # Raspberry PI 2 ( Jessie ) and Vivotek IP Camera ( CC-8130 )
 
@@ -216,7 +216,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
       Maximum bit rate 40 Mbps
 
 ### config.json
-
+{
     "platform": "Camera-ffmpeg",
     "cameras": [
     {
@@ -229,7 +229,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
         "maxHeight": 1080,
         "maxFPS": 30
       }
-    },
+    }
     ]
     }
 
@@ -244,7 +244,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
     Photo Resolution: 2048x1152
 
 ### config.json
-
+{
     "platform": "Camera-ffmpeg",
     "cameras": [
     {
@@ -257,7 +257,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
         "maxHeight": 1080,
         "maxFPS": 30
       }
-    },
+    }
     ]
     }
 
@@ -332,6 +332,7 @@ Pelco cameras have two streams `rtsp//camera-ip/stream1` and `rtsp//camera-ip/st
 
 ## config.json
 ```json
+{
 	"platforms": [{
 		"platform": "Camera-ffmpeg",
 		"cameras": [{
@@ -367,6 +368,7 @@ It may be worth mentioning, there are several streams available coming from the 
 
 ## config.json
 ```json
+{
 	"platforms": [{
 		"platform": "Camera-ffmpeg",
 		"cameras": [{
@@ -407,5 +409,5 @@ I also reduced the RTSP output to 720p which is helpful when your Wi-Fi link is 
    }
   }
  ]
-}
+}]
 ```
