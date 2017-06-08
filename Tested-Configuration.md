@@ -3,18 +3,20 @@ To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG 
 ## config.json
 ```json
 {
-	"platform": "Camera-ffmpeg-omx",
-	"cameras": [{
-		"name": "Camera Rocam-NC400HD",
-		"videoConfig": {
-		"source": "-re -i http://IPADDRESS:PORT/videostream.cgi?loginuse=ADMIN&loginpas=PASSWORD",
-		"stillImageSource": "-i http://IPADDRESS:PORT/snapshot.cgi?user=ADMIN&pwd=PASSWORD",
-		"maxStreams": 2,
-		"maxWidth": 1280,
-		"maxHeight": 720,
-		"maxFPS": 30
-		}
-	}]
+   "platform":"Camera-ffmpeg-omx",
+   "cameras":[
+      {
+         "name":"Camera Rocam-NC400HD",
+         "videoConfig":{
+            "source":"-re -i http://IPADDRESS:PORT/videostream.cgi?loginuse=ADMIN&loginpas=PASSWORD",
+            "stillImageSource":"-i http://IPADDRESS:PORT/snapshot.cgi?user=ADMIN&pwd=PASSWORD",
+            "maxStreams":2,
+            "maxWidth":1280,
+            "maxHeight":720,
+            "maxFPS":30
+         }
+      }
+   ]
 }
 ```
 ### Notes: Replace IPADDRESS:PORT, ADMIN, PASSWORD with your data
@@ -23,20 +25,20 @@ To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG 
 ## config.json
 ```json
 {
-  "platform": "Camera-ffmpeg",
-  "cameras": [
-    {
-      "name": "Veskys Camera",
-      "videoConfig": {
-        "source": "-rtsp_transport tcp -i rtsp://admin:PASSWORD@IPADDRESS:10554/tcp/av0_0 -map 0",
-        "stillImageSource": "-i http://IPADDRESS:81/snapshot.cgi?user=admin&pwd=PASSWORD",
-        "maxStreams": 2,
-        "maxWidth": 1280,
-        "maxHeight": 720,
-        "maxFPS": 30
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"Veskys Camera",
+         "videoConfig":{
+            "source":"-rtsp_transport tcp -i rtsp://admin:PASSWORD@IPADDRESS:10554/tcp/av0_0 -map 0",
+            "stillImageSource":"-i http://IPADDRESS:81/snapshot.cgi?user=admin&pwd=PASSWORD",
+            "maxStreams":2,
+            "maxWidth":1280,
+            "maxHeight":720,
+            "maxFPS":30
+         }
       }
-    }
-  ]
+   ]
 }
 ```
 ### Notes: Replace IPADDRESS, PASSWORD with your data. I could not get this working with RPi and ffmpeg-omx, but working successfully on a macOS installation
@@ -47,15 +49,17 @@ Working through http
 ## config.json
 ```json
 {
-                "name": "Bedroom",
-                "videoConfig": {
-                "source": "http://src/video",
-                "stillImageSource": "http://src/shot.jpg",
-                "maxStreams": 2,
-                "maxWidth": 640,
-                "maxHeight": 480,
-                "maxFPS": 30
-                }},
+   "name":"Bedroom",
+   "videoConfig":{
+      "source":"http://src/video",
+      "stillImageSource":"http://src/shot.jpg",
+      "maxStreams":2,
+      "maxWidth":640,
+      "maxHeight":480,
+      "maxFPS":30
+   }
+},
+
 ```
 # Ubiquiti AirCam (Generation 1, firmware v3.1.4.39), RPi 3
 Working without Ubiquiti NVR (running software UniFi Video), available on [Ubiquiti site] (https://www.ubnt.com/download/unifi-video/) or via a direct RTSP connection to camera (older firmware, via ffmpeg).
@@ -65,14 +69,14 @@ Using https://github.com/legotheboss/homebridge-camera-ffmpeg-omx fork for RPi 3
 ## config.json
 ```json
 {
-	"name": "Driveway",
-	"videoConfig": {
-		"source": "-rtsp_transport http -re -i rtsp://domain:port/4a1baa33-31a8-52f3-5524-12345aa111a7_0",
-		"maxStreams": 2,
-		"maxWidth": 1270,
-		"maxHeight": 720,
-		"maxFPS": 15
-	}
+   "name":"Driveway",
+   "videoConfig":{
+      "source":"-rtsp_transport http -re -i rtsp://domain:port/4a1baa33-31a8-52f3-5524-12345aa111a7_0",
+      "maxStreams":2,
+      "maxWidth":1270,
+      "maxHeight":720,
+      "maxFPS":15
+   }
 }
 ```
 ### Notes:
@@ -87,14 +91,14 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 ## config.json
 ```json
 {
-	"name": "Sannce",
-	"videoConfig": {
-		"source": "-rtsp_transport tcp -re -i rtsp://192.168.1.100/user=name_password=pass_channel=1_stream=0.sdp?real_stream",
-		"maxStreams": 2,
-		"maxWidth": 1920,
-		"maxHeight": 1080,
-		"maxFPS": 30
-	}
+   "name":"Sannce",
+   "videoConfig":{
+      "source":"-rtsp_transport tcp -re -i rtsp://192.168.1.100/user=name_password=pass_channel=1_stream=0.sdp?real_stream",
+      "maxStreams":2,
+      "maxWidth":1920,
+      "maxHeight":1080,
+      "maxFPS":30
+   }
 }
 ```
 ### Notes:
@@ -113,15 +117,17 @@ Works on Mac Mini core i5
 
 ```json
 {
-                "name": "D-Link Camera",
-                "videoConfig": {
-                "source": "-re -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi  -i http://admin:password@10.0.1.101/audio.cgi",
-                "stillImageSource": "-f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
-                "maxStreams": 2,
-                "maxWidth": 640,
-                "maxHeight": 480,
-                "maxFPS": 30
-                }},
+   "name":"D-Link Camera",
+   "videoConfig":{
+      "source":"-re -f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi  -i http://admin:password@10.0.1.101/audio.cgi",
+      "stillImageSource":"-f mjpeg -i http://admin:password@10.0.1.101/mjpeg.cgi",
+      "maxStreams":2,
+      "maxWidth":640,
+      "maxHeight":480,
+      "maxFPS":30
+   }
+},
+
 ```
 
 # Generic Chinese DVR (Anran DVR)
@@ -131,74 +137,82 @@ This works perfectly with a properly powered computer (my Mac mini i5). I am als
 DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
 
 ```json
- {
-  		"platform": "Camera-ffmpeg",  
-  		"cameras": [  
-    		{  
-      		"name": "Outside Front",
-      		"videoConfig": {
-        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=1&stream=0.sdp?real_stream--rtp-caching=100",
-                "stillImageSource": "-re -i rtsp://10.0.1.93:554/user=admin&XXXXX=m521555257&channel=1&stream=1.sdp?real_stream--rtp-caching=100",
-        	"maxStreams": 2,
-        	"maxWidth": 1280,
-        	"maxHeight": 720,
-        	"maxFPS": 50
-      		}},
-		{
-      		"name": "Outside Rear",
-      		"videoConfig": {
-        	"source": "-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=2&stream=0.sdp?real_stream--rtp-caching=100",
-                "stillImageSource": "-re -i rtsp://10.0.1.93:554/user=admin&XXXXX=m521555257&channel=2&stream=1.sdp?real_stream--rtp-caching=100",
-        	"maxStreams": 2,
-        	"maxWidth": 1280,
-        	"maxHeight": 720,
-        	"maxFPS": 50
-      		}}
-  	]
-	}
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"Outside Front",
+         "videoConfig":{
+            "source":"-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=1&stream=0.sdp?real_stream--rtp-caching=100",
+            "stillImageSource":"-re -i rtsp://10.0.1.93:554/user=admin&XXXXX=m521555257&channel=1&stream=1.sdp?real_stream--rtp-caching=100",
+            "maxStreams":2,
+            "maxWidth":1280,
+            "maxHeight":720,
+            "maxFPS":50
+         }
+      },
+      {
+         "name":"Outside Rear",
+         "videoConfig":{
+            "source":"-re -i rtsp://10.0.1.93:554/user=admin&password=XXXXXX&channel=2&stream=0.sdp?real_stream--rtp-caching=100",
+            "stillImageSource":"-re -i rtsp://10.0.1.93:554/user=admin&XXXXX=m521555257&channel=2&stream=1.sdp?real_stream--rtp-caching=100",
+            "maxStreams":2,
+            "maxWidth":1280,
+            "maxHeight":720,
+            "maxFPS":50
+         }
+      }
+   ]
+}
 ```
 # Doorbird Video Doorbell - Full
 
 This is a more complete set of settings for the Doorbird Video Doorbell based on the latest API and specs. The Doorbird video camera is 720p, capable of up to 15fps. Doorbird supports at most one live connection at a time currently. These settings use RTSP for speed / efficiency, but you can switch to HTTP if you prefer, though I wouldn't expect most people to want / need to. RTSP tends to be the standard for IP cameras. I would recommend looking at the [homebridge-doorbird plugin](https://github.com/brownad/homebridge-doorbird) as well to enable HomeKit doorbell integration on your Doorbird.
 ```json
-    "platforms": [ 
-    {
-    "platform": "Camera-ffmpeg",
-    "cameras": [
+{
+   "platforms":[
       {
-      "name": "Doorbird Camera",
-      "videoConfig": {
-        "source": "-re -i rtsp://<username>:<password>@<doorbird_ip>:554/mpeg/media.amp",
-        "stillImageSource": "-i http://<username>:<password>@<doorbird_ip>/bha-api/image.cgi",
-        "maxStreams": 1,
-        "maxWidth": 1280,
-        "maxHeight": 720,
-        "maxFPS": 15
+         "platform":"Camera-ffmpeg",
+         "cameras":[
+            {
+               "name":"Doorbird Camera",
+               "videoConfig":{
+                  "source":"-re -i rtsp://<username>:<password>@<doorbird_ip>:554/mpeg/media.amp",
+                  "stillImageSource":"-i http://<username>:<password>@<doorbird_ip>/bha-api/image.cgi",
+                  "maxStreams":1,
+                  "maxWidth":1280,
+                  "maxHeight":720,
+                  "maxFPS":15
+               }
+            }
+         ]
       }
-     }
-    ]
-    }]
+   ]
+}
 ```
 # Doorbird Video Doorbell - Basic
 
 This works for me, it's for a Doorbird Video Doorbell, which I think uses the same hardware or at least same connection method as a Axis IP camera.
 ```json
-    "platforms": [ 
-    {
-    "platform": "Camera-ffmpeg",
-    "cameras": [
+{
+   "platforms":[
       {
-      "name": "Front Door Camera",
-      "videoConfig": {
-        "source": "-re -i http://192.168.1.100:80/bha-api/video.cgi?http-user=username&http-password=password",
-        "maxStreams": 2,
-        "maxWidth": 640,
-        "maxHeight": 480,
-        "maxFPS": 3
+         "platform":"Camera-ffmpeg",
+         "cameras":[
+            {
+               "name":"Front Door Camera",
+               "videoConfig":{
+                  "source":"-re -i http://192.168.1.100:80/bha-api/video.cgi?http-user=username&http-password=password",
+                  "maxStreams":2,
+                  "maxWidth":640,
+                  "maxHeight":480,
+                  "maxFPS":3
+               }
+            }
+         ]
       }
-     }
-    ]
-    }]
+   ]
+}
 ```
 # Raspberry PI 2 ( Jessie ) and Vivotek IP Camera ( CC-8130 )
 
@@ -218,20 +232,20 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 ### config.json
 ```json
 {
-    "platform": "Camera-ffmpeg",
-    "cameras": [
-    {
-      "name": "Office Camera",
-      "videoConfig": {
-        "source": "-re -i http://login:password@192.168.1.98/video2.mjpg",
-        "stillImageSource": "-f mjpeg -i http://login:password@192.168.1.98/cgi-bin/viewer/video.jpg",
-        "maxStreams": 2,
-        "maxWidth": 1920,
-        "maxHeight": 1080,
-        "maxFPS": 30
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"Office Camera",
+         "videoConfig":{
+            "source":"-re -i http://login:password@192.168.1.98/video2.mjpg",
+            "stillImageSource":"-f mjpeg -i http://login:password@192.168.1.98/cgi-bin/viewer/video.jpg",
+            "maxStreams":2,
+            "maxWidth":1920,
+            "maxHeight":1080,
+            "maxFPS":30
+         }
       }
-    }
-    ]
+   ]
 }
 ```
 
@@ -248,20 +262,20 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 ### config.json
 ```json
 {
-    "platform": "Camera-ffmpeg",
-    "cameras": [
-    {
-      "name": "Front Porch Camera",
-      "videoConfig": {
-        "source": "-f mjpeg -i http://alice:8080/video",
-        "stillImageSource": "-i http://alice:8080/shot.jpg",
-        "maxStreams": 2,
-        "maxWidth": 1920,
-        "maxHeight": 1080,
-        "maxFPS": 30
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"Front Porch Camera",
+         "videoConfig":{
+            "source":"-f mjpeg -i http://alice:8080/video",
+            "stillImageSource":"-i http://alice:8080/shot.jpg",
+            "maxStreams":2,
+            "maxWidth":1920,
+            "maxHeight":1080,
+            "maxFPS":30
+         }
       }
-    }
-    ]
+   ]
 }
 ```
 
@@ -288,44 +302,44 @@ rtsp://username:password@IPAddress:554/profile4/media.smp
 rtsp://username:password@IPAddress:554/profile6/media.smp
 
 ### config.json
-
-        {
-          "platform": "Camera-ffmpeg",
-          "cameras": [
-                {
-                  "name": "CamNameHere",
-                  "videoConfig": {
-                        "source": "-re -i rtsp://username:password@ipaddress:554/profile2/media.smp",
-                        "maxStreams": 2,
-                        "maxWidth": 640,
-                        "maxHeight": 360,
-                        "maxFPS": 15
-                  }
-                }
-          ]
-        }
-
+```json
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"CamNameHere",
+         "videoConfig":{
+            "source":"-re -i rtsp://username:password@ipaddress:554/profile2/media.smp",
+            "maxStreams":2,
+            "maxWidth":640,
+            "maxHeight":360,
+            "maxFPS":15
+         }
+      }
+   ]
+}
+```
 # Foscam IQ200 cameras
 Working through RTSP
 
 ## config.json
 ```json
-	{
-            "platform": "Camera-ffmpeg",
-            "cameras": [
-                {
-                    "name": "Camera",
-                    "videoConfig": {
-                        "source": "-re -i rtsp://username:password@192.168.31.51:88/videoMain",
-                        "stillImageSource": "-i http://username:password@192.168.31.51:88/cgi-bin/CGIProxy.fcgi?cmd=snapPicture2&usr=username&pwd=password&",
-                        "maxStreams": 2,
-                        "maxWidth": 1280,
-                        "maxHeight": 720,
-                        "maxFPS": 30
-                    }
-                }
-            ]
-        }
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"Camera",
+         "videoConfig":{
+            "source":"-re -i rtsp://username:password@192.168.31.51:88/videoMain",
+            "stillImageSource":"-i http://username:password@192.168.31.51:88/cgi-bin/CGIProxy.fcgi?cmd=snapPicture2&usr=username&pwd=password&",
+            "maxStreams":2,
+            "maxWidth":1280,
+            "maxHeight":720,
+            "maxFPS":30
+         }
+      }
+   ]
+}
 ```
 
 # Pelco cameras
@@ -336,20 +350,24 @@ Pelco cameras have two streams `rtsp//camera-ip/stream1` and `rtsp//camera-ip/st
 ## config.json
 ```json
 {
-	"platforms": [{
-		"platform": "Camera-ffmpeg",
-		"cameras": [{
-			"name": "Baksidan",
-			"videoConfig": {
-				"source": "-re -i rtsp://192.168.5.34/stream2",
-				"stillImageSource": "-i http://192.168.5.34/jpeg",
-				"maxStreams": 2,
-				"maxWidth": 640,
-				"maxHeight": 480,
-				"maxFPS": 30
-			}
-		}]
-	}]
+   "platforms":[
+      {
+         "platform":"Camera-ffmpeg",
+         "cameras":[
+            {
+               "name":"Baksidan",
+               "videoConfig":{
+                  "source":"-re -i rtsp://192.168.5.34/stream2",
+                  "stillImageSource":"-i http://192.168.5.34/jpeg",
+                  "maxStreams":2,
+                  "maxWidth":640,
+                  "maxHeight":480,
+                  "maxFPS":30
+               }
+            }
+         ]
+      }
+   ]
 }
 ```
 
@@ -372,20 +390,24 @@ It may be worth mentioning, there are several streams available coming from the 
 ## config.json
 ```json
 {
-	"platforms": [{
-		"platform": "Camera-ffmpeg",
-		"cameras": [{
-			"name": "Y-Cam",
-			"videoConfig": {
-				"source": "-rtsp_transport tcp -re -i rtsp://user:pass@ip:554/live/0/mjpeg.sdp",
-				"stillImageSource": "-f mjpeg -i http://user:pass@ip:554/live/0/mjpeg.jpg",
-				"maxStreams": 2,
-				"maxWidth": 1920,
-				"maxHeight": 1080,
-				"maxFPS": 30
-			}
-		}]
-	}]
+   "platforms":[
+      {
+         "platform":"Camera-ffmpeg",
+         "cameras":[
+            {
+               "name":"Y-Cam",
+               "videoConfig":{
+                  "source":"-rtsp_transport tcp -re -i rtsp://user:pass@ip:554/live/0/mjpeg.sdp",
+                  "stillImageSource":"-f mjpeg -i http://user:pass@ip:554/live/0/mjpeg.jpg",
+                  "maxStreams":2,
+                  "maxWidth":1920,
+                  "maxHeight":1080,
+                  "maxFPS":30
+               }
+            }
+         ]
+      }
+   ]
 }
 ```
 # Xiaomi Xiaofang (Small White Square) with Raspberry Pi 3 Model B
@@ -396,21 +418,21 @@ I also reduced the RTSP output to 720p which is helpful when your Wi-Fi link is 
 
 ## config.json
 ```json
-"platforms": [{
-"platform": "Camera-ffmpeg",
- "cameras": [
-  {
-   "name": "Camera 1",
-   "videoConfig": {
-    "source": "-rtsp_transport tcp -i rtsp://ip-address/unicast",
-    "stillImageSource": "-i rtsp://ip-address/unicast -vframes 1 -r 1",
-    "maxStreams": 2,
-    "maxWidth": 720,
-    "maxHeight": 480,
-    "maxFPS": 10,
-    "vcodec": "h264_omx"
-   }
-  }
- ]
-}]
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"Camera 1",
+         "videoConfig":{
+            "source":"-rtsp_transport tcp -i rtsp://ip-address/unicast",
+            "stillImageSource":"-i rtsp://ip-address/unicast -vframes 1 -r 1",
+            "maxStreams":2,
+            "maxWidth":720,
+            "maxHeight":480,
+            "maxFPS":10,
+            "vcodec":"h264_omx"
+         }
+      }
+   ]
+}
 ```
