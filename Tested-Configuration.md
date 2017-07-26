@@ -111,10 +111,10 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 - I'm running `homebridge-camera-ffmpeg` and its own instance of `homebridge` in a docker container using the [`marcoraddatz/homebridge`](https://hub.docker.com/r/marcoraddatz/homebridge/) image.
 	- This required installing ffmpeg from the `jessie-backports` apt source inside the container.
 
-#D-Link ip camera (932L)
+# D-Link ip camera (932L)
 
 Works on Mac Mini core i5
-
+## config.json
 ```json
 {
    "name":"D-Link Camera",
@@ -136,6 +136,7 @@ This works perfectly with a properly powered computer (my Mac mini i5). I am als
 
 DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorder/dp/B00JUPFVQE/ref=sr_1_3?ie=UTF8&qid=1485448120&sr=8-3&keywords=anran+dvr
 
+## config.json
 ```json
 {
    "platform":"Camera-ffmpeg",
@@ -168,6 +169,8 @@ DVR system: https://www.amazon.com/ANRAN-Detection-Surveillance-Security-Recorde
 # Doorbird Video Doorbell - Full
 
 This is a more complete set of settings for the Doorbird Video Doorbell based on the latest API and specs. The Doorbird video camera is 720p, capable of up to 15fps. Doorbird supports at most one live connection at a time currently. These settings use RTSP for speed / efficiency, but you can switch to HTTP if you prefer, though I wouldn't expect most people to want / need to. RTSP tends to be the standard for IP cameras. I would recommend looking at the [homebridge-doorbird plugin](https://github.com/brownad/homebridge-doorbird) as well to enable HomeKit doorbell integration on your Doorbird.
+
+## config.json
 ```json
 
       {
@@ -191,6 +194,8 @@ This is a more complete set of settings for the Doorbird Video Doorbell based on
 # Doorbird Video Doorbell - Basic
 
 This works for me, it's for a Doorbird Video Doorbell, which I think uses the same hardware or at least same connection method as a Axis IP camera.
+
+## config.json
 ```json
 
       {
@@ -215,7 +220,7 @@ This works for me, it's for a Doorbird Video Doorbell, which I think uses the sa
 To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG to work more or less reliably.
 https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 
-### Camera Settings
+## Camera Settings
 
     the settings for Media->Video->Stream 2 to
       JPEG
@@ -225,7 +230,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
       Video Quality: Excellent
       Maximum bit rate 40 Mbps
 
-### config.json
+## config.json
 ```json
 {
    "platform":"Camera-ffmpeg",
@@ -250,12 +255,12 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG to work more or less reliably.
 https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 
-### Camera Settings
+## Camera Settings
 
     Video Resolution: 1920x1080
     Photo Resolution: 2048x1152
 
-### config.json
+## config.json
 ```json
 {
    "platform":"Camera-ffmpeg",
@@ -280,7 +285,7 @@ https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 I had to use the OMX fork to get the PI 3 and FFMPEG to work more or less reliably.
 https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
 
-### Camera Settings
+## Camera Settings
 
 I disabled WDR on the camera via the iOS app to get better frame rates at higher quality for my BlueIris setup using profile 5.
 
@@ -297,7 +302,7 @@ rtsp://username:password@IPAddress:554/profile3/media.smp
 rtsp://username:password@IPAddress:554/profile4/media.smp
 rtsp://username:password@IPAddress:554/profile6/media.smp
 
-### config.json
+## config.json
 ```json
 {
    "platform":"Camera-ffmpeg",
