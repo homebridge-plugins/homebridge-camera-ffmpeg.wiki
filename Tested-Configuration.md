@@ -1,9 +1,9 @@
 # tested ROCAM-NC400HD camera with Raspberry Pi Model B 512Mb RAM - jessie by BonRm
-To resolve playback issues I had to use the OMX fork to get the PI 2 and FFMPEG to work more or less reliably. https://github.com/legotheboss/homebridge-camera-ffmpeg-omx
+
 ## config.json
 ```json
 {
-   "platform":"Camera-ffmpeg-omx",
+   "platform":"Camera-ffmpeg",
    "cameras":[
       {
          "name":"Camera Rocam-NC400HD",
