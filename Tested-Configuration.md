@@ -442,7 +442,7 @@ I had to remove from the homebridge-camera-ffmpeg code (ffmpeg.js) the resolutio
 
 Still image sometimes don't refresh in homekit App : Need to reboot the iPhone to get it back ...
 
-## config.json (credits @GeorgViehoever)
+## config.json (credits [@GeorgViehoever ](https://github.com/KhaosT/homebridge-camera-ffmpeg/issues/22))
 ```json
       {
         "platform": "Camera-ffmpeg",
