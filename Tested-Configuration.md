@@ -433,3 +433,33 @@ I also reduced the RTSP output to 720p which is helpful when your Wi-Fi link is 
    ]
 }
 ```
+
+# Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2 
+
+I had to build ffmpeg with "--enable-libx264" to be able to use the "-tune zerolatency" from ffmpeg.js, and with "--enable-omx" and "--enable-omx-rpi" to use the GPU encoding 
+
+I had to remove from the homebridge-camera-ffmpeg code (ffmpeg.js) the resolution and scale for stillImage and videoStream to switch back to GPU encoding, and I now get a decent 10~20 FPS with pretty good video quality and 25% CPU load on the pi zero
+
+Still image sometimes don't refresh in homekit App : Need to reboot the iPhone to get it back ...
+
+## config.json (credits @GeorgViehoever)
+```json
+      {
+        "platform": "Camera-ffmpeg",
+        "cameras": [
+          {
+            "name": "piCam",
+            "uploader": false,
+            "videoConfig": {
+                "source": "-re -f video4linux2 -i /dev/video0",
+                "stillImageSource": "-re -f video4linux2 -ss 0.9 -i /dev/video0 -vframes 1",
+                "maxStreams": 2,
+                "maxWidth": 1920,
+                "maxHeight": 1080,
+                "maxFPS": 30,
+                "vcodec": "h264_omx"
+            }
+          }
+        ]
+      }
+```
