@@ -75,8 +75,8 @@ Working through http
 {
    "name":"Bedroom",
    "videoConfig":{
-      "source":"http://src/video",
-      "stillImageSource":"http://src/shot.jpg",
+      "source":"-re -i http://src/video",
+      "stillImageSource":"-i http://src/shot.jpg",
       "maxStreams":2,
       "maxWidth":640,
       "maxHeight":480,
