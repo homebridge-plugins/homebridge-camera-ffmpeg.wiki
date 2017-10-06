@@ -137,7 +137,7 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 
 # D-Link ip camera (932L)
 
-Works on Mac Mini core i5
+Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx) 
 ## config.json
 ```json
 {
@@ -149,6 +149,26 @@ Works on Mac Mini core i5
       "maxWidth":640,
       "maxHeight":480,
       "maxFPS":30
+   }
+},
+
+```
+
+# D-Link ip camera (936L)
+
+Works on Raspberry Pi 3 (only with omx)
+## config.json
+```json
+{
+   "name":"D-Link Camera",
+   "videoConfig":{
+      "source":"-rtsp_transport tcp -i rtsp://admin:password@10.0.1.101:554/play1.sdp",
+      "stillImageSource":"-i http://admin:password@10.0.1.101/image/jpeg.cgi",
+      "maxStreams":2,
+      "maxWidth":1280,
+      "maxHeight":720,
+      "maxFPS":30,
+      "vcodec": "h264_omx"
    }
 },
 
