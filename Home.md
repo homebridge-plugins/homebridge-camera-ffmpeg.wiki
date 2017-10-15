@@ -7,6 +7,7 @@ Welcome to the homebridge-camera-ffmpeg wiki!
 - high res "rtsp://xxx.xxx.xxx.xxx/onvif1" stream works w/ cpu load of 150%
 
 **Blue Iris**
+
 If you have a Blue Iris server, you can add any camera with the following configuration:
 ```
 	{
@@ -30,5 +31,5 @@ If you have a Blue Iris server, you can add any camera with the following config
 - serverip - The IP or hostname of your Blue Iris server
 - camshortname - The short name of the camera in Blue Iris
 
-For example, you could use the following URL if for user:homebridge, passowrd: password, server: bi.example.com, camshortname: driveway
+For example, you could use the following URL if for user:homebridge, password: password, server: bi.example.com, camshortname: driveway
 `http://homebridge:password@bi.example.com/h264/driveway/temp.ts`
