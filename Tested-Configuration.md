@@ -507,3 +507,27 @@ Still image sometimes don't refresh in homekit App : Need to reboot the iPhone t
         ]
       }
 ```
+# IeGeek IP camera with Raspberry Pi 3 Model B
+
+You can also use "rtsp://ip-address/11" for HQ-Stream.
+
+## config.json
+```json
+		{
+			"platform": "Camera-ffmpeg",
+			"cameras": [
+			{
+				"name": "Camera",
+				"videoConfig": {
+				"source": "-rtsp_transport tcp -re -i rtsp://ip-address/12",
+				"stillImageSource": "-i http://username:password@ip-address/tmpfs/auto.jpg",
+				"maxStreams": 2,
+				"maxWidth": 640,
+				"maxHeight": 352,
+				"maxFPS": 5,
+				"vcodec": "h264_omx"
+					}
+			}
+			]
+		}
+```
