@@ -1,12 +1,12 @@
 Welcome to the homebridge-camera-ffmpeg wiki!
 
-**Hikam S5 + Raspberry Pi2**
+## Hikam S5 + Raspberry Pi2
 - using homebridge-camera-ffmpeg-omx from legotheboss
 - removed "-tune zerolatency" from ffmpeg.js (invalid option for my installation)
 - low res "rtsp://xxx.xxx.xxx.xxx/onvif2" stream works fine w/ moderate cpu load
 - high res "rtsp://xxx.xxx.xxx.xxx/onvif1" stream works w/ cpu load of 150%
 
-**Blue Iris**
+## Blue Iris
 
 If you have a Blue Iris server, you can add any camera with the following configuration:
 ```
