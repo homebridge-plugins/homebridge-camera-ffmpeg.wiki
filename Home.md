@@ -41,14 +41,15 @@ This config reads images from a remote computer (e.g. Raspberry Pi) running [Mot
     {
         "platform": "Camera-ffmpeg",
         "cameras": [
-            {"name": "PiCam","videoConfig": {
-                "source": "-re -f mjpeg -i http://192.168.2.26:8081",
-                "stillImageSource": "-f mjpeg -i http://192.168.2.26/picture/1/current/",
-                "maxStreams": 2,
-                "maxWidth": 1280,
-                "maxHeight": 800,
-                "maxFPS": 10
-              }
+            {"name": "MotionEyeOS",
+                "videoConfig": {
+                    "source": "-re -f mjpeg -i http://192.168.2.26:8081",
+                    "stillImageSource": "-f mjpeg -i http://192.168.2.26/picture/1/current/",
+                    "maxStreams": 2,
+                    "maxWidth": 1280,
+                    "maxHeight": 800,
+                    "maxFPS": 10
+                 }
             }
         ]
     }
