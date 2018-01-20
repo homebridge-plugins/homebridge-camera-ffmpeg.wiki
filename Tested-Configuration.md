@@ -387,6 +387,45 @@ Working through RTSP
 }
 ```
 
+# Foscam R2
+Working through RTSP
+```json
+{
+  "platform": "Camera-ffmpeg",
+  "cameras": [
+    {
+      "name": "Camera",
+      "videoConfig": {
+      	"source": "-re -i rtsp://user:pass@10.0.1.132:47082/videoMain",
+        "stillImageSource": "-i http://10.0.1.132:47082/cgi-bin/CGIProxy.fcgi?cmd=snapPicture2&usr=user&pwd=pass&",
+      	"maxStreams": 2,
+      	"maxWidth": 1280,
+      	"maxHeight": 720,
+      	"maxFPS": 30
+      	}
+      } ] }
+```
+
+# Foscam FI8910W
+Streaming via http
+
+```json
+{
+  "platform": "Camera-ffmpeg",
+  "cameras": [
+{
+      "name": "Camera",
+      "videoConfig": {
+      	"source": "-re -i http://user:pass@10.0.1.131:8090/videostream.asf?user=user&pwd=pass&resolution=320x240",
+        "stillImageSource": "-i http://user:pass@10.0.1.131:8090/snapshot.jpg?user=user&pwd=pass&strm=0",
+      	"maxStreams": 2,
+      	"maxWidth": 1280,
+      	"maxHeight": 720,
+      	"maxFPS": 30
+      }
+    } ] }
+```
+
 # Pelco cameras
 Working through RTSP
 
