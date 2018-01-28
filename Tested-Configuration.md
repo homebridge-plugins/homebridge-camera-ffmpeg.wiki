@@ -570,3 +570,53 @@ You can also use "rtsp://ip-address/11" for HQ-Stream.
 			]
 		}
 ```
+
+# DBPOWER MEYE-155303-FBACE IPCAM with Raspberry Pi 3 Model B
+
+No rtsp streams available - all via MJPEG...
+
+## config.json
+```json
+     {
+         "platform":"Camera-ffmpeg",
+         "cameras":[
+            {
+               "name":"DBPower",
+               "videoConfig":{
+                  "source":"-re -f mjpeg -i http://ip-address:81/videostream.cgi?user=[USER]&pwd=[PASSWORD]",
+                  "stillImageSource":"-i http://ip-address:81/snapshot.cgi?user=[USER]&pwd=[PASSWORD]",
+                  "maxStreams":2,
+                  "maxWidth":640,
+                  "maxHeight":480,
+                  "maxFPS":16,
+                  "vcodec":"h264_omx"
+               }
+            }
+         ]
+      }
+```
+
+# Maygion H264 IPCam (Software Version: H.264 6.40) with Raspberry Pi 3 Model B
+
+MPEG Snapshot & RTSP Stream
+
+## config.json
+```json
+     {
+         "platform":"Camera-ffmpeg",
+         "cameras":[
+            {
+               "name":"Maygion",
+               "videoConfig":{
+                  "source":"-re -i rtsp://[USER]:[PASSWORD]@ip-address:81/videostream.cgi",
+                  "stillImageSource":"-i http://ip-address:81/snapshot.cgi?user=[USER]&pwd=[PASSWORD]",
+                  "maxStreams":2,
+                  "maxWidth":1280,
+                  "maxHeight":720,
+                  "maxFPS":16,
+                  "vcodec":"h264_omx"
+               }
+            }
+         ]
+      }
+```
