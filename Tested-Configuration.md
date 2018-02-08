@@ -639,7 +639,6 @@ MPEG Snapshot & RTSP Stream
                   "maxFPS": 30,
                   "vcodec":"h264_omx"
                 }
-              }
             }
          ]
       }
@@ -662,7 +661,6 @@ MPEG Snapshot & RTSP Stream
                   "maxHeight": 1080,
                   "maxFPS": 30
                 }
-              }
             }
          ]
       }
