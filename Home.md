@@ -84,4 +84,4 @@ sudo make install
 ```
 
 ## Tips & Troubleshooting
-- If you get choppy playback for RTSP / H264 streams try adding `-rtsp_transport tcp` before your source URL, e.g. `-rtsp_transport tcp -re -i http://192.168.2.26/mjpg/video.mjpg`
+- If you get choppy playback for RTSP / H264 streams try adding `-rtsp_transport tcp` before your source URL, e.g. `-rtsp_transport tcp -re -i rtsp://192.168.2.26/ipcam_h264.sdp`
