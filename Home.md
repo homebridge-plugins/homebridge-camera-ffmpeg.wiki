@@ -55,3 +55,19 @@ This config reads images from a remote computer (e.g. Raspberry Pi) running [Mot
     }
 
 ```
+
+## Raspberry PI
+- You can use `h264_omx` as the "vcodec" parameter in the config.json to use the hardware h264 ENcoder (compile ffmpeg with `--enable-omx-rpi`)
+- You can use `-vcodec h264_mmal` before the source URL to use the hardware h264 DEcoder (compile ffmpeg with `--enable-mmal`)
+
+A suggested compilation configuration for ffmpeg on RasPi that can also handle the RasPi internal camera stream looks as follows:
+```
+git clone https://github.com/FFmpeg/FFmpeg.git
+cd FFmpeg
+./configure --prefix=/usr/local --arch=armel --target-os=linux --enable-omx-rpi --enable-nonfree --enable-gpl --enable-libfdk-aac --enable-mmal --enable-decoder=h264 --enable-network --enable-protocol=tcp --enable-demuxer=rtsp
+make -j4
+sudo make install
+```
+
+## Tips & Troubleshooting
+- If you get choppy playback for RTSP / H264 streams try adding `-rtsp_transport tcp` before your source URL, e.g. `-rtsp_transport tcp -re -i http://192.168.2.26/mjpg/video.mjpg`
