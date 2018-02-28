@@ -58,7 +58,7 @@ This config reads images from a remote computer (e.g. Raspberry Pi) running [Mot
 
 ## Raspberry PI
 - You can use `h264_omx` as the "vcodec" parameter in the config.json to use the hardware h264 ENcoder (compile ffmpeg with `--enable-omx-rpi`)
-- You can use `-vcodec h264_mmal` before the source URL to use the hardware h264 DEcoder, e.g. `-vcodec h264_mmal -re -i http://192.168.2.26/mjpg/video.mjpg` (compile ffmpeg with `--enable-mmal`)
+- You can use `-vcodec h264_mmal` before the source URL to use the hardware h264 DEcoder, e.g. `-vcodec h264_mmal -re -i rtsp://192.168.2.26/ipcam_h264.sdp` (compile ffmpeg with `--enable-mmal`)
 
 A suggested compilation configuration for ffmpeg on RasPi that can also handle the RasPi internal camera stream as well as audio encoding looks as follows:
 ```
