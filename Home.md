@@ -1,7 +1,7 @@
 Welcome to the homebridge-camera-ffmpeg wiki!
 
 ## Raspberry PI
-A suggested compilation configuration for ffmpeg on RasPi that can also handle the RasPi internal camera stream as well as audio encoding looks as follows:
+A suggested compilation configuration for ffmpeg on RasPi with enabled hardware H264 ENcoder and DEcoder that can also handle the RasPi internal camera stream as well as audio encoding looks as follows:
 ```
 # install build tools
 sudo apt-get install pkg-config autoconf automake libtool
