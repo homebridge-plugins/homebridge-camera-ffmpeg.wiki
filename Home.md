@@ -24,8 +24,8 @@ make -j4
 sudo make install
 ```
 
-- You can use `h264_omx` as the "vcodec" parameter in the config.json to use the hardware h264 ENcoder (compile ffmpeg with `--enable-omx-rpi` like above)
-- You can use `-vcodec h264_mmal` before the source URL to use the hardware h264 DEcoder, e.g. `-vcodec h264_mmal -re -i rtsp://192.168.2.26/ipcam_h264.sdp` (compile ffmpeg with `--enable-mmal` like above)
+- You can use `h264_omx` as the "vcodec" parameter in the config.json to use the hardware h264 ENcoder
+- You can use `-vcodec h264_mmal` before the source URL to use the hardware h264 DEcoder, e.g. `-vcodec h264_mmal -re -i rtsp://192.168.2.26/ipcam_h264.sdp`
 
 ## Tips & Troubleshooting
 - If you get choppy playback for RTSP / H264 streams try adding `-rtsp_transport tcp` before your source URL, e.g. `-rtsp_transport tcp -re -i rtsp://192.168.2.26/ipcam_h264.sdp`
