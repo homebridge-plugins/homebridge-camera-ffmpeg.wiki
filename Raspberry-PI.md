@@ -2,7 +2,7 @@
 A suggested compilation configuration for ffmpeg on RasPi with enabled hardware H264 ENcoder and DEcoder that can also handle the RasPi internal camera stream as well as audio encoding looks as follows:
 ```
 # install build tools
-sudo apt-get install pkg-config autoconf automake libtool
+sudo apt-get install pkg-config autoconf automake libtool libx264-dev
 
 # download and build fdk-aac
 git clone https://github.com/mstorsjo/fdk-aac.git
@@ -17,7 +17,7 @@ cd ..
 # download and build ffmpeg
 git clone https://github.com/FFmpeg/FFmpeg.git
 cd FFmpeg
-./configure --prefix=/usr/local --arch=armel --target-os=linux --enable-omx-rpi --enable-nonfree --enable-gpl --enable-libfdk-aac --enable-mmal --enable-decoder=h264 --enable-network --enable-protocol=tcp --enable-demuxer=rtsp
+./configure --prefix=/usr/local --arch=armel --target-os=linux --enable-omx-rpi --enable-nonfree --enable-gpl --enable-libfdk-aac --enable-mmal --enable-libx264 --enable-decoder=h264 --enable-network --enable-protocol=tcp --enable-demuxer=rtsp
 make -j4
 sudo make install
 ```
