@@ -728,7 +728,8 @@ macOS (High Sierra), ffmpeg compiled through macports. Demonstrates use of avfou
 
 ## config.json
 
-```	"platform": "Camera-ffmpeg",
+```json
+	"platform": "Camera-ffmpeg",
 		"cameras": [
 		{
 			"name": "macCam",
