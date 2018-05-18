@@ -633,6 +633,35 @@ I run this config for my 3 Cams.
    ]
 }
 ```
+# Wyzecam V1 with Raspberry Pi 2 Model B
+
+Replica of the Xiaomi Xiaofang (Small White Square)
+
+Note: I used the homebridge-camera-ffmpeg-omx plugin (https://github.com/legotheboss/homebridge-camera-ffmpeg-omx) along with OpenIPC v0.2.4 for Wyze V1 (https://github.com/openipcamera/openipc-firmware) which is forked from Fang-Hacks(https://github.com/samtap/fang-hacks) 
+
+The rest of the `config.json` file is the same as the above Xiami Xiaofang `config.json`
+
+## config.json
+```json
+{
+   "platform":"Camera-ffmpeg-omx",
+   "cameras":[
+      {
+         "name":"Camera 1",
+         "videoConfig":{
+            "source":"-rtsp_transport tcp -i rtsp://ip-address/unicast",
+            "stillImageSource":"-i rtsp://ip-address/unicast -vframes 1 -r 1",
+            "maxStreams":2,
+            "maxWidth":720,
+            "maxHeight":480,
+            "maxFPS":10,
+            "vcodec":"h264_omx"
+         }
+      }
+   ]
+}
+```
+
 # Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2 
 
 I had to build ffmpeg with "--enable-libx264" to be able to use the "-tune zerolatency" from ffmpeg.js, and with "--enable-omx" and "--enable-omx-rpi" to use the GPU encoding 
