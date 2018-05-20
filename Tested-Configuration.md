@@ -230,6 +230,38 @@ Works on Raspberry Pi 3 (only with omx)
 
 ```
 
+# D-Link ip camera (DCS-2332L/DCS-2330L)
+
+Works for both DCS-2332L and DCS2330L on Mac Mini late 2009 (MacOS El Capitan 10.11.6). The video profiles for the cameras are set as below in the web interface.
+### Video profile 1
+* H.264
+* Frame size/view window area 1280x720
+* Max frame rate 25
+* Video quality fixed/excellent
+
+### Video profile 2
+* JPEG
+* Frame size/view window area 1280x720
+* Max frame rate 25
+* Video quality fixed/good
+
+
+## config.json
+```json
+{
+   "name":"D-Link Camera",
+   "videoConfig":{
+   "source": "-re -i http://user:password@192.168.0.1/video2.mjpg",
+                "stillImageSource": "-i http://user:password@192.168.0.1/image/jpeg.cgi?profileid=1",
+                "maxStreams": 2,
+                "maxWidth": 1280,                      
+                "maxHeight": 720,
+                "maxFPS": 30
+   }
+},
+
+```
+
 # Generic Chinese DVR (Anran DVR)
 
 This works perfectly with a properly powered computer (my Mac mini i5). I am also having the DVR send motion emails to the smtpsensor plugin. This triggers a motion sensor for the area and immediately sends a homekit notification with a clip from the camera.
