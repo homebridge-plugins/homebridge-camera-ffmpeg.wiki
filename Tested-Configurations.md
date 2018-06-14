@@ -1,5 +1,5 @@
 ## Locating URL paths for cameras
-ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.aspx) of camera manufacturers, supported methods (MJPEG, FFMPEG, RTSP), amd the necessary URL’s (and querystrings) needed for accessing video, audio, and stills.
+ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.aspx) of camera manufacturers, supported methods (MJPEG, FFMPEG, RTSP), and the necessary URL’s (and querystrings) needed for accessing video, audio, and stills.
 
 If you don’t know, or can’t find this information, start with this website.
 
