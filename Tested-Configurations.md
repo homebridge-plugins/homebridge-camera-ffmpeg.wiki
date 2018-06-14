@@ -1,3 +1,8 @@
+## Locating URL paths for cameras
+[https://www.ispyconnect.com/sources.aspx](ISpyConnect) maintains a large database of camera manufacturers, supported methods (MJPEG, FFMPEG, RTSP), amd the necessary URL’s (and querystrings) needed for accessing video, audio, and stills.
+
+If you don’t know, or can’t find this information, start with this website.
+
 ## Hikam S5 + Raspberry Pi2
 - using homebridge-camera-ffmpeg-omx from legotheboss
 - removed "-tune zerolatency" from ffmpeg.js (invalid option for my installation)
