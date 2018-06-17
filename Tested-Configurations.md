@@ -925,6 +925,7 @@ works pretty well with zoneminder, using the ZM 'nph-zms' urls. Since the stream
 
 # SecuritySpy for MacOs
 [Product page](https://www.bensoftware.com/securityspy/)
+
 The great thing about this is, if SecuritySpy supports your camera ([which is an extensive list](https://www.bensoftware.com/securityspy/helpcameralist.html)) then you should be able to get it working within Homebridge. So you can add multi-random cameras and only have to worry about getting the config right once.
 ```
 {
