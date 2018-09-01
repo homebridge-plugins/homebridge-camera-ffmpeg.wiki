@@ -202,10 +202,10 @@ Tested on Raspberry Pi 3 (with omx)
 ## config.json
 ```json
 {
-	"name": "Garage Camera",
+	"name": "D-Link Camera", 
 	"videoConfig": {
-		"source": "-re -f mjpeg -i http://admin:96492cdf@192.168.1.12:802/video.cgi?resolution=VGA",
-		"stillImageSource": "-f mjpeg -i http://admin:96492cdf@192.168.1.12:802/image/jpeg.cgi",
+		"source": "-re -f mjpeg -i http://admin:password@localip:port/video.cgi?resolution=VGA",
+		"stillImageSource": "-f mjpeg -i http://admin:password@localip:port/image/jpeg.cgi",
 		"maxStreams": 2,
 		"maxWidth": 640,
 		"maxHeight": 480,
@@ -233,6 +233,12 @@ Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx)
 },
 
 ```
+
+# D-Link ip camera (934L)
+
+Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx) 
+## config.json
+```json
 
 # D-Link ip camera (936L)
 
