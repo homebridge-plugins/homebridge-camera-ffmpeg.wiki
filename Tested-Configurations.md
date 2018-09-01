@@ -236,9 +236,22 @@ Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx)
 
 # D-Link ip camera (934L)
 
-Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx) 
+Tested on Raspberry Pi 3 (with omx)
 ## config.json
 ```json
+{
+	"name": "D-Link Camera", 
+	"videoConfig": {
+		"source": "-re -f mjpeg -i http://admin:password@localip:port/video.cgi?resolution=VGA",
+		"stillImageSource": "-f mjpeg -i http://admin:password@localip:port/image/jpeg.cgi",
+		"maxStreams": 2,
+		"maxWidth": 640,
+		"maxHeight": 480,
+		"maxFPS": 20
+	}
+}
+
+```
 
 # D-Link ip camera (936L)
 
