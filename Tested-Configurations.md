@@ -556,7 +556,7 @@ Streaming via http
       }
     } ] }
 ```
-# Foscam FI9900EP
+# Foscam FI9900EP / FI9826P
 Working through RTSP on RaspberryPi
 ## config.json
 ```json
@@ -585,8 +585,8 @@ Working through RTSP on RaspberryPi
 ### Notes:
 - Replace XXX.XXX.XXX.XXX:port with the IP Address and port, ie: 192.168.0.10:88
 - For the source, use either “videoSub” or “videoMain” to select the sub or main stream
-- Runs smoothly on a RaspberryPi 2 Model B, with the MPEG-omx codec enabled
-- Without the “-rtsp_transport tcp”, the live feed stutters, so make sure it’s added
+- Runs smoothly on a RaspberryPi 2 Model B or RaspberryPi 3 Model B+, with the MPEG-omx codec enabled
+- Without the “-rtsp_transport tcp”, the live feed stutters, **so make sure it’s added**
 
 # Pelco cameras
 Working through RTSP
