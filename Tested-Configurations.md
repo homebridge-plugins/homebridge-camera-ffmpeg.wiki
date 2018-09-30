@@ -1003,6 +1003,7 @@ Camera password is the 6 character verification code printed on the back of each
 ### config.json
 
 ```
+
 "platform": "Camera-ffmpeg",
              "cameras": [
                  {
