@@ -911,6 +911,43 @@ macOS (High Sierra), ffmpeg compiled through macports. Demonstrates use of avfou
 		]
 ```
 
+# Logitech HD Pro Webcam C920 w/ Raspberry Pi
+
+I set up a Rpi1 with the camera and stream using [v4l2rtspserver](https://github.com/mpromonet/v4l2rtspserver)
+Transcoding happens on my Homebridge Device, a Rpi3. You might get everything to work on one Rpi3.
+Results in delay of about 50-200ms,
+Video takes ~10 Seconds to start streaming due to h264_mmal and h264_omx, hangs sometimes.
+
+With Audio:
+`v4l2rtspserver -c -Q 512 -s -F 0 -H 720 -W 1280 -I 0.0.0.0 -P 8555 -A 32000 -C 2 /dev/video0,plughw:CARD=C920`
+
+Video Only:
+`v4l2rtspserver -c -Q 512 -s -F 0 -H 720 -W 1280 -I 0.0.0.0 -P 8555 /dev/video0`
+
+## config.json
+
+```json
+	"platform": "Camera-ffmpeg",
+            "cameras": [
+                {
+                    "name": "C920",
+                    "videoConfig": {
+                        "source": "-f rtsp -vcodec h264_mmal -i rtsp://rpi:8555/unicast",
+                        "stillImageSource": "-i http://10.0.57.23/cam/latest.jpg",
+                        "maxStreams": 2,
+                        "maxWidth": 1280,
+                        "maxHeight": 720,
+                        "maxFPS": 30,
+                        "maxBitrate": 300,
+                        "vcodec": "h264_omx",
+                        "audio": true,
+                        "packetSize": 188,
+                        "debug": false
+                    }
+                }
+            ]
+```
+
 # Zoneminder
 works pretty well with zoneminder, using the ZM 'nph-zms' urls. Since the stream is already "cleaned up", it's pretty fast starting the stream as well. If you have a decent zoneminder setup (on a beefy server, since you need that anyway for motion detection), just run homebridge-camera-ffmpeg straight there.
 
