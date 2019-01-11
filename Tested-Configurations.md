@@ -9,6 +9,22 @@ If you don’t know, or can’t find this information, start with this website.
 - low res "rtsp://xxx.xxx.xxx.xxx/onvif2" stream works fine w/ moderate cpu load
 - high res "rtsp://xxx.xxx.xxx.xxx/onvif1" stream works w/ cpu load of 150%
 
+## Avtech MDR751B DVR
+ 
+Server running on windows 10. 
+```
+{
+“name": 
+ "Entrance Camera",
+ "videoConfig": {"source": 
+    "-rtsp_transport tcp -re -i rtsp://admin:admin@192.168.1.26/live/h264",
+  "maxStreams": 1,
+  "maxWidth": 640,
+  "maxHeight": 480,
+  "maxFPS": 30
+ }
+```
+
 ## Blue Iris
 
 If you have a Blue Iris server, you can add any camera with the following configuration:
