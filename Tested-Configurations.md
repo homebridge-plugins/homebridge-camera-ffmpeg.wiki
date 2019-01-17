@@ -1,22 +1,122 @@
-## Locating URL paths for cameras
+# Tested Configurations
+
+<!-- This is a table of contents I generated with https://github.com/ekalinin/github-markdown-toc, no need to regenerate just add add a similar style entry for yours. -->
+
+<!-- When adding your configuration, please add a Table of Contents Entry, and the details further down -->
+<!--ts-->
+
+   * [Locating URL paths for cameras](#locating-url-paths-for-cameras)
+   * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
+   * [Avtech MDR751B DVR](#avtech-mdr751b-dvr)
+   * [Blue Iris](#blue-iris)
+   * [MotionEyeOS](#motioneyeos)
+   * [tested Amcrest IP2M-841](#tested-amcrest-ip2m-841)
+      * [config.json](#configjson)
+   * [tested ROCAM-NC400HD camera with Raspberry Pi Model B 512Mb RAM - jessie by BonRm](#tested-rocam-nc400hd-camera-with-raspberry-pi-model-b-512mb-ram---jessie-by-bonrm)
+      * [config.json](#configjson-1)
+         * [Notes: Replace IPADDRESS:PORT, ADMIN, PASSWORD with your data](#notes-replace-ipaddressport-admin-password-with-your-data)
+   * [VESKYS 720P Tilt / Pan, (<a href="http://www.ebay.com/itm/292036336237?_trksid=p2060353.m2749.l2649&amp;ssPageName=STRK:MEBIDX:IT" rel="nofollow">example</a>)](#veskys-720p-tilt--pan-example)
+      * [config.json](#configjson-2)
+         * [Notes: Replace IPADDRESS, PASSWORD with your data. I could not get this working with RPi and ffmpeg-omx, but working successfully on a macOS installation](#notes-replace-ipaddress-password-with-your-data-i-could-not-get-this-working-with-rpi-and-ffmpeg-omx-but-working-successfully-on-a-macos-installation)
+   * [IP Webcam App by Pavel Khlebovich](#ip-webcam-app-by-pavel-khlebovich)
+      * [config.json](#configjson-3)
+   * [Ubiquiti AirCam (Generation 1, firmware v3.1.4.39), RPi 3](#ubiquiti-aircam-generation-1-firmware-v31439-rpi-3)
+      * [config.json](#configjson-4)
+         * [Notes:](#notes)
+   * [Sannce 1080P IP Cameras](#sannce-1080p-ip-cameras)
+      * [config.json](#configjson-5)
+         * [Notes:](#notes-1)
+   * [D-Link ip camera (930L)](#d-link-ip-camera-930l)
+      * [config.json](#configjson-6)
+   * [D-Link ip camera (932L)](#d-link-ip-camera-932l)
+      * [config.json](#configjson-7)
+   * [D-Link ip camera (934L)](#d-link-ip-camera-934l)
+      * [config.json](#configjson-8)
+   * [D-Link ip camera (936L)](#d-link-ip-camera-936l)
+      * [config.json](#configjson-9)
+   * [D-Link ip camera (DCS-2332L/DCS-2330L)](#d-link-ip-camera-dcs-2332ldcs-2330l)
+         * [Video profile 1](#video-profile-1)
+         * [Video profile 2](#video-profile-2)
+      * [config.json](#configjson-10)
+   * [Generic Chinese DVR (Anran DVR)](#generic-chinese-dvr-anran-dvr)
+      * [config.json](#configjson-11)
+   * [Doorbird Video Doorbell - Full](#doorbird-video-doorbell---full)
+      * [config.json](#configjson-12)
+   * [Doorbird Video Doorbell - Basic](#doorbird-video-doorbell---basic)
+      * [config.json](#configjson-13)
+   * [Raspberry PI 2 ( Jessie ) and Vivotek IP Camera ( CC-8130 )](#raspberry-pi-2--jessie--and-vivotek-ip-camera--cc-8130-)
+      * [Camera Settings](#camera-settings)
+      * [config.json](#configjson-14)
+   * [Raspberry PI 2 ( Jessie ) and IP Webcam running on an older Samsung Smartphone](#raspberry-pi-2--jessie--and-ip-webcam-running-on-an-older-samsung-smartphone)
+      * [Camera Settings](#camera-settings-1)
+      * [config.json](#configjson-15)
+   * [Raspberry PI 3 and Samsung SNH-P6410BN - Samsung SmartCam (firmware 1.08)](#raspberry-pi-3-and-samsung-snh-p6410bn---samsung-smartcam-firmware-108)
+      * [Camera Settings](#camera-settings-2)
+      * [config.json](#configjson-16)
+   * [Foscam IQ200 cameras](#foscam-iq200-cameras)
+      * [config.json](#configjson-17)
+   * [Foscam R2](#foscam-r2)
+   * [Foscam FI8910W](#foscam-fi8910w)
+   * [Foscam FI9900EP / FI9826P](#foscam-fi9900ep--fi9826p)
+      * [config.json](#configjson-18)
+         * [Notes:](#notes-2)
+   * [Pelco cameras](#pelco-cameras)
+      * [config.json](#configjson-19)
+   * [Y-cam Cameras](#y-cam-cameras)
+      * [config.json](#configjson-20)
+   * [Xiaomi Xiaofang (Small White Square) with Raspberry Pi 3 Model B](#xiaomi-xiaofang-small-white-square-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-21)
+   * [Xiaomi Dafang with Raspberry Pi 3 Model B](#xiaomi-dafang-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-22)
+   * [Wyzecam V1 with Raspberry Pi 3 Model B Rev 1.2](#wyzecam-v1-with-raspberry-pi-3-model-b-rev-12)
+      * [config.json](#configjson-23)
+   * [Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2](#raspberry-pi-zero-w--jessie--and-official-camera-module-v2)
+      * [config.json (credits <a href="https://github.com/KhaosT/homebridge-camera-ffmpeg/issues/22">@GeorgViehoever </a>)](#configjson-credits-georgviehoever-)
+   * [IeGeek IP camera with Raspberry Pi 3 Model B](#iegeek-ip-camera-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-24)
+   * [DBPOWER MEYE-155303-FBACE IPCAM with Raspberry Pi 3 Model B](#dbpower-meye-155303-fbace-ipcam-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-25)
+   * [Maygion H264 IPCam (Software Version: H.264 6.40) with Raspberry Pi 3 Model B](#maygion-h264-ipcam-software-version-h264-640-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-26)
+   * [Axis M3024-L with Raspberry Pi 3 Model B](#axis-m3024-l-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-27)
+   * [Mobotix M24 with Raspberry Pi 3 Model B](#mobotix-m24-with-raspberry-pi-3-model-b)
+      * [config.json](#configjson-28)
+   * [Logitech HD Pro Webcam C920](#logitech-hd-pro-webcam-c920)
+      * [config.json](#configjson-29)
+   * [Logitech HD Pro Webcam C920 w/ Raspberry Pi](#logitech-hd-pro-webcam-c920-w-raspberry-pi)
+      * [config.json](#configjson-30)
+   * [Zoneminder](#zoneminder)
+      * [config.json](#configjson-31)
+   * [ZNV IP Cam ZDIE-2121W-N3T-A](#znv-ip-cam-zdie-2121w-n3t-a)
+         * [config.json](#configjson-32)
+   * [SecuritySpy for MacOs](#securityspy-for-macos)
+   * [EZVIZ Mini Plus](#ezviz-mini-plus)
+         * [config.json](#configjson-33)
+<!--te-->
+
+<!-- Please add your configurations below here -->
+
+
+# Locating URL paths for cameras
 ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.aspx) of camera manufacturers, supported methods (MJPEG, FFMPEG, RTSP), and the necessary URL’s (and querystrings) needed for accessing video, audio, and stills.
 
 If you don’t know, or can’t find this information, start with this website.
 
-## Hikam S5 + Raspberry Pi2
+# Hikam S5 + Raspberry Pi2
 - using homebridge-camera-ffmpeg-omx from legotheboss
 - removed "-tune zerolatency" from ffmpeg.js (invalid option for my installation)
 - low res "rtsp://xxx.xxx.xxx.xxx/onvif2" stream works fine w/ moderate cpu load
 - high res "rtsp://xxx.xxx.xxx.xxx/onvif1" stream works w/ cpu load of 150%
 
-## Avtech MDR751B DVR
- 
-Server running on windows 10. 
+# Avtech MDR751B DVR
+
+Server running on windows 10.
 ```
 {
-“name": 
+“name":
  "Entrance Camera",
- "videoConfig": {"source": 
+ "videoConfig": {"source":
     "-rtsp_transport tcp -re -i rtsp://admin:admin@192.168.1.26/live/h264",
   "maxStreams": 1,
   "maxWidth": 640,
@@ -25,7 +125,7 @@ Server running on windows 10.
  }
 ```
 
-## Blue Iris
+# Blue Iris
 
 If you have a Blue Iris server, you can add any camera with the following configuration:
 ```
@@ -54,7 +154,7 @@ If you have a Blue Iris server, you can add any camera with the following config
 For example, you could use the following URL if for user:homebridge, password: password, server: bi.example.com, camshortname: driveway
 `http://homebridge:password@bi.example.com/h264/driveway/temp.ts`
 
-## MotionEyeOS
+# MotionEyeOS
 This config reads images from a remote computer (e.g. Raspberry Pi) running [MotionEyeOS](https://github.com/ccrisan/motioneyeos) with default settings, using an IP of 192.168.2.26. If you use MotionEyeOS' _fast network camera_ feature, then you need to change the stillImageSource to the appropriate URL.
 ```
     {
@@ -75,7 +175,7 @@ This config reads images from a remote computer (e.g. Raspberry Pi) running [Mot
 
 ```
 
-# tested Amcrest IP2M-841 
+# tested Amcrest IP2M-841
 
 Tested from Linux. These camera's aren't that great and have difficulty holding a stream for longer than 30s.
 
@@ -181,7 +281,7 @@ Using https://github.com/legotheboss/homebridge-camera-ffmpeg-omx fork for RPi 3
 }
 ```
 ### Notes:
-- The RTSP stream can come from cameras or UniFi Video server (probably from the NVR too). 
+- The RTSP stream can come from cameras or UniFi Video server (probably from the NVR too).
 - Works remotely if you have Apple TV 4/iPad setup as a homekit hub.
 - Running homebridge on Raspberry Pi 3.
 - Streaming startup takes ~10s, thumbnails get generated automatically.
@@ -203,9 +303,9 @@ Purchased as a set of 4 with an NVR (no HD), available on [Amazon.ca] (https://w
 }
 ```
 ### Notes:
-- The IP address can be the cameras themselves, or the NVR. 
+- The IP address can be the cameras themselves, or the NVR.
 	- You can specify different cameras from the NVR IP by incrementing the `channel` number.
-- Adding the `-rtsp_transport tcp` option greatly improved the video performance and quality for me. 
+- Adding the `-rtsp_transport tcp` option greatly improved the video performance and quality for me.
 	- Without it, stream would take a long time to load, stutter frequently, and would often be covered in streaks and artifacts.
 	- Anyone looking to improve the output of similar IP cameras should also look at ffmpeg's [RTSP-specific options](http://ffmpeg.org/ffmpeg-protocols.html#rtsp)
 - I found that the quality of the stream would suffer when multiple devices were streaming straight from the cameras/NVR, so I've set up an [RTSP proxy](http://www.live555.com/proxyServer/) on the same machine running `homebridge-camera-ffmpeg`
@@ -218,7 +318,7 @@ Tested on Raspberry Pi 3 (with omx)
 ## config.json
 ```json
 {
-	"name": "D-Link Camera", 
+	"name": "D-Link Camera",
 	"videoConfig": {
 		"source": "-re -f mjpeg -i http://admin:password@localip:port/video.cgi",
 		"stillImageSource": "-f mjpeg -i http://admin:password@localip:port/image.jpg",
@@ -233,7 +333,7 @@ Tested on Raspberry Pi 3 (with omx)
 
 # D-Link ip camera (932L)
 
-Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx) 
+Works on Mac Mini core i5, Raspberry Pi 3 (with and without omx)
 ## config.json
 ```json
 {
@@ -256,7 +356,7 @@ Tested on Raspberry Pi 3 (with omx)
 ## config.json
 ```json
 {
-	"name": "D-Link Camera", 
+	"name": "D-Link Camera",
 	"videoConfig": {
 		"source": "-re -f mjpeg -i http://admin:password@localip:port/video.cgi",
 		"stillImageSource": "-f mjpeg -i http://admin:password@localip:port/image/jpeg.cgi",
@@ -313,7 +413,7 @@ Works for both DCS-2332L and DCS2330L on Mac Mini late 2009 (MacOS El Capitan 10
    "source": "-re -i http://user:password@192.168.0.1/video2.mjpg",
                 "stillImageSource": "-i http://user:password@192.168.0.1/image/jpeg.cgi?profileid=1",
                 "maxStreams": 2,
-                "maxWidth": 1280,                      
+                "maxWidth": 1280,
                 "maxHeight": 720,
                 "maxFPS": 30
    }
@@ -728,7 +828,7 @@ I run this config for my 3 Cams.
 
 Replica of the Xiaomi Xiaofang (Small White Square)
 
-Note: I used the homebridge-camera-ffmpeg-omx plugin (https://github.com/legotheboss/homebridge-camera-ffmpeg-omx) along with OpenIPC v0.2.4 for Wyze V1 (https://github.com/openipcamera/openipc-firmware) which is forked from Fang-Hacks(https://github.com/samtap/fang-hacks) 
+Note: I used the homebridge-camera-ffmpeg-omx plugin (https://github.com/legotheboss/homebridge-camera-ffmpeg-omx) along with OpenIPC v0.2.4 for Wyze V1 (https://github.com/openipcamera/openipc-firmware) which is forked from Fang-Hacks(https://github.com/samtap/fang-hacks)
 
 The rest of the `config.json` file is similar to the above Xioami Xiaofang `config.json`
 
@@ -752,9 +852,9 @@ The rest of the `config.json` file is similar to the above Xioami Xiaofang `conf
 }
 ```
 
-# Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2 
+# Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2
 
-I had to build ffmpeg with "--enable-libx264" to be able to use the "-tune zerolatency" from ffmpeg.js, and with "--enable-omx" and "--enable-omx-rpi" to use the GPU encoding 
+I had to build ffmpeg with "--enable-libx264" to be able to use the "-tune zerolatency" from ffmpeg.js, and with "--enable-omx" and "--enable-omx-rpi" to use the GPU encoding
 
 I had to remove from the homebridge-camera-ffmpeg code (ffmpeg.js) the resolution and scale for stillImage and videoStream to switch back to GPU encoding, and I now get a decent 10~20 FPS with pretty good video quality and ffmpeg using ~12% CPU on the pi zero
 
@@ -987,7 +1087,7 @@ works pretty well with zoneminder, using the ZM 'nph-zms' urls. Since the stream
             "debug": true
           }
         }
-``` 
+```
 
 # ZNV IP Cam ZDIE-2121W-N3T-A
 [Product page](http://www.znv.com/product/detail.aspx?id=100000569652783&nodecode=101002001010)
