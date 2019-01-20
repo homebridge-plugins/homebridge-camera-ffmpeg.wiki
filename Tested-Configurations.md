@@ -7,6 +7,7 @@
 
    * [Locating URL paths for cameras](#locating-url-paths-for-cameras)
    * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
+   * [Alptop AT-200B](#alptop-at-200b)
    * [Avtech MDR751B DVR](#avtech-mdr751b-dvr)
    * [Blue Iris](#blue-iris)
    * [MotionEyeOS](#motioneyeos)
@@ -109,8 +110,27 @@ If you don’t know, or can’t find this information, start with this website.
 - low res "rtsp://xxx.xxx.xxx.xxx/onvif2" stream works fine w/ moderate cpu load
 - high res "rtsp://xxx.xxx.xxx.xxx/onvif1" stream works w/ cpu load of 150%
 
-# Avtech MDR751B DVR
+# Alptop AT-200B
+- using homebridge-camera-ffmpeg
+- authentication for rtsp disabled in camera config
+- RaspberryPi seems to work with higher res but chokes
+```
+{
+	"platform": "Camera-ffmpeg",
+	"cameras": [{
+		"name": "Crib Camera",
+		"videoConfig": {
+			"source": "-re -i rtsp://192.168.88.198/channel1",
+			"maxStreams": 2,
+			"maxWidth": 1280,
+			"maxHeight": 720,
+			"maxFPS": 20
+		}
+	}]
+}
+```
 
+# Avtech MDR751B DVR
 Server running on windows 10.
 ```
 {
