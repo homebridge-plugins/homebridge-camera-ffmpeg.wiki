@@ -1217,7 +1217,7 @@ Working through RTSP on RaspberryPi
           "videoConfig" : {
             "vcodec" : "h264_omx",
             "source" : "-re -i rtsp://XXX.XXX.XXX.XXX",
-            "maxFPS" : 10,
+            "maxFPS" : 25,
             "maxHeight" : 720,
             "maxStreams" : 2,
             "maxWidth" : 1280
@@ -1250,8 +1250,8 @@ Download files [here](https://drive.google.com/file/d/0B8j89vcA6EWGdlgxcWVuZTlJZ
           "name" : "V380",
           "videoConfig" : {
             "vcodec" : "h264_omx",
-            "source" : "-rtsp_transport tcp -re -i rtsp://admin:password@XXX.XXX.XXX.XXX/live/ch00_0",
-            "maxFPS" : 10,
+            "source" : "-re -i rtsp://admin:password@XXX.XXX.XXX.XXX/live/ch00_1",
+            "maxFPS" : 25,
             "maxHeight" : 720,
             "maxStreams" : 2,
             "maxWidth" : 1280
@@ -1260,5 +1260,9 @@ Download files [here](https://drive.google.com/file/d/0B8j89vcA6EWGdlgxcWVuZTlJZ
    ]
 }
 ```
+### Notes
+/live/ch00_1 : 1280x720
+
+/live/ch00_0 : 640x480
 # Pi Camera V2
 Use [homebridge-rpi-camera](https://github.com/moritzmhmk/homebridge-camera-rpi) plugin instead.
