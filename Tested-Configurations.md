@@ -100,7 +100,7 @@
    * [eufy Security eufyCam](#eufy-Security-eufyCam)
      * [Description](#description)      
      * [config.json](#configjson-36)
-     * [Notes](#notes-3)
+     * [Notes](#notes-4)
 <!--te-->
 
 <!-- Please add your configurations below here -->
