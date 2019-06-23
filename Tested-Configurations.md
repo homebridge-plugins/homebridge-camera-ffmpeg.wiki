@@ -98,8 +98,9 @@
    * [V380 Cloudcam](#V380-Cloudcam)
    * [Pi Camera V2](#Pi-Camera-V2)
    * [eufy Security eufyCam](#eufy-Security-eufyCam)
-     * [Description:](#description)      
+     * [Description](#description)      
      * [config.json](#configjson-36)
+     * [Notes](#notes-3)
 <!--te-->
 
 <!-- Please add your configurations below here -->
@@ -1297,8 +1298,6 @@ A wireless camera system that records locally and supports RTSP. Love it! Tested
 
 [Product Page](https://www.eufylife.com/)
 
-Note: RTSP streams with these cameras only show after the camera senses motion and broadcasts the stream - no way to trigger it from Home app. To get going you'll need to trigger motion by moving in front of the camera.
-
 ### config.json
 
 ```
@@ -1317,4 +1316,6 @@ Note: RTSP streams with these cameras only show after the camera senses motion a
                 }
             ]
         }
+### Note
+RTSP streams with these cameras only show after the camera senses motion and broadcasts the stream - no way to trigger it from Home app. To get going you'll need to trigger motion by moving in front of the camera.
 ```
