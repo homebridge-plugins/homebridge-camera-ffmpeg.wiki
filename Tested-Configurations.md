@@ -97,6 +97,7 @@
    * [Digoo DG-W02F](#Digoo-DG-W02F)
    * [V380 Cloudcam](#V380-Cloudcam)
    * [Pi Camera V2](#Pi-Camera-V2)
+   * [eufy Security eufyCam] 
 
 <!--te-->
 
@@ -1286,4 +1287,32 @@ According to [this comment](https://github.com/KhaosT/homebridge-camera-ffmpeg/i
       }
    ]
 }
+```
+
+# eufy Security eufyCam
+
+[Product Page](https://www.eufylife.com/)
+
+A wireless camera system that records locally and supports RTSP. Love it! Tested with the original eufyCam not the eufyCam E (but they should work too).
+
+Note: RTSP streams with these cameras only show after the camera senses motion and broadcasts the stream - no way to trigger it from Home app. To get going you'll need to trigger motion by moving in front of the camera.
+
+### config.json
+
+```
+        {
+            "platform": "Camera-ffmpeg",
+            "cameras": [
+                {
+                    "name": "Back Yard",
+                    "videoConfig": {
+                        "source": "-re -i rtsp://192.168.x.x:554/live0",
+                        "maxStreams": 2,
+                        "maxWidth": 1920,
+                        "maxHeight": 1080,
+                        "videoFilter": "scale=1280:720"
+                    }
+                }
+            ]
+        }
 ```
