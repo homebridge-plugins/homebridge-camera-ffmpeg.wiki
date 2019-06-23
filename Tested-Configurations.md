@@ -98,7 +98,8 @@
    * [V380 Cloudcam](#V380-Cloudcam)
    * [Pi Camera V2](#Pi-Camera-V2)
    * [eufy Security eufyCam](#eufy-Security-eufyCam)
-
+      * [config.json](#configjson-36)
+         * [Notes:](#notes-3)
 <!--te-->
 
 <!-- Please add your configurations below here -->
