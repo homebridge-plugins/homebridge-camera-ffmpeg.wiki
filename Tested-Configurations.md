@@ -98,8 +98,8 @@
    * [V380 Cloudcam](#V380-Cloudcam)
    * [Pi Camera V2](#Pi-Camera-V2)
    * [eufy Security eufyCam](#eufy-Security-eufyCam)
-      * [config.json](#configjson-36)
-         * [Notes:](#notes-3)
+     * [Description:](#description-1)      
+     * [config.json](#configjson-36)
 <!--te-->
 
 <!-- Please add your configurations below here -->
@@ -1294,6 +1294,7 @@ According to [this comment](https://github.com/KhaosT/homebridge-camera-ffmpeg/i
 
 [Product Page](https://www.eufylife.com/)
 
+### Description
 A wireless camera system that records locally and supports RTSP. Love it! Tested with the original eufyCam not the eufyCam E (but they should work too).
 
 Note: RTSP streams with these cameras only show after the camera senses motion and broadcasts the stream - no way to trigger it from Home app. To get going you'll need to trigger motion by moving in front of the camera.
