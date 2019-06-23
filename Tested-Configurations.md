@@ -1316,6 +1316,6 @@ A wireless camera system that records locally and supports RTSP. Love it! Tested
                 }
             ]
         }
+```
 ### Note
 RTSP streams with these cameras only show after the camera senses motion and broadcasts the stream - no way to trigger it from Home app. To get going you'll need to trigger motion by moving in front of the camera.
-```
