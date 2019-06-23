@@ -97,7 +97,7 @@
    * [Digoo DG-W02F](#Digoo-DG-W02F)
    * [V380 Cloudcam](#V380-Cloudcam)
    * [Pi Camera V2](#Pi-Camera-V2)
-   * [eufy Security eufyCam] 
+   * [eufy Security eufyCam](#eufy-Security-eufyCam)
 
 <!--te-->
 
