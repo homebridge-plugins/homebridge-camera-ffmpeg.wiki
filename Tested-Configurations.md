@@ -101,6 +101,7 @@
      * [Description](#description)      
      * [config.json](#configjson-36)
      * [Notes](#notes-4)
+   * [UniFi Video G3-Micro](#unifi-video-g3-micro)
 <!--te-->
 
 <!-- Please add your configurations below here -->
@@ -1320,3 +1321,31 @@ A wireless camera system that records locally and supports RTSP. Love it! Tested
 ### Notes
 1. RTSP streams with these cameras only show after the camera senses motion and broadcasts the stream - no way to trigger it from Home app. To get going you'll need to trigger motion by moving in front of the camera.
 2. You'll need to have configured RTSP in your iOS app and noted your URL's for each camera. Instructions for RTSP setup are here - just ignore the NAS part https://community.anker.com/t/how-to-setup-rtsp-on-eufycam-to-stream-video-to-your-compatible-nas/64833
+
+# UniFi Video G3-Micro
+
+### Description
+Audio and video working on a Raspberry Pi 3 Model B using the instructions [here](https://github.com/KhaosT/homebridge-camera-ffmpeg/wiki/Raspberry-PI). "source" is from UniFi Protect (medium RTSP URL) hosted on an UniFi Cloud Key G2+ and "stillImageSource" is directly from camera. Connection takes less than 10 seconds.
+
+## config.json
+
+```
+{
+  "name": "UniFi-G3-Micro",
+  "videoConfig": {
+    "source": "-re -rtsp_transport tcp -i rtsp://UNIFI_CLOUD_KEY_G2_IP:PORT/UNIQUE_ID",
+    "stillImageSource": "-i http://UNIFI_CAMERA_IP/snap.jpeg",
+    "additionalCommandline": "-preset slow -profile:v high -level 4.2 -x264-params intra-refresh=1:bframes=0",
+    "vcodec": "h264_omx",
+    "audio": true,
+    "packetsize": 188,
+    "maxStreams": 2,
+    "maxWidth": 1024,
+    "maxHeight": 576,
+    "maxFPS": 20,
+    "debug": true,
+    "mapvideo": "0:1",
+    "mapaudio": "0:0"
+  }
+}
+```
