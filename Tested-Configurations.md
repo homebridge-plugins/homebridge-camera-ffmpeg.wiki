@@ -19,6 +19,9 @@
    * [VESKYS 720P Tilt / Pan, (<a href="http://www.ebay.com/itm/292036336237?_trksid=p2060353.m2749.l2649&amp;ssPageName=STRK:MEBIDX:IT" rel="nofollow">example</a>)](#veskys-720p-tilt--pan-example)
       * [config.json](#configjson-2)
          * [Notes: Replace IPADDRESS, PASSWORD with your data. I could not get this working with RPi and ffmpeg-omx, but working successfully on a macOS installation](#notes-replace-ipaddress-password-with-your-data-i-could-not-get-this-working-with-rpi-and-ffmpeg-omx-but-working-successfully-on-a-macos-installation)
+   * [ReoLink Camera RLC-410 (<a href="https://amzn.to/2mhS9mi" rel="nofollow">example</a>)](#reolink-camera-rlc-410-example-should-work-with-all-reolink-cams-supporting-rtsp)
+      * [config.json](#configjson-3)
+         * [Notes: Replace IPADRESS, PASSWORD etc with your values. Port stays the some for usual. For the stillImageSource I used a motioneyeos implementation, but you can just use a snapshot image of the Reolink camera or don't use stillImageSource (it is optional) You can install omx.](#notes-replace-ipadress-password-etc-with-your-values-port-stays-the-some-for-usual-for-the-stillimagesource-i-used-a-motioneyeos-implementation-but-you-can-just-use-a-snapshot-image-of-the-reolink-camera-or-dont-use-stillimagesource-it-is-optional-you-can-install-omx)
    * [IP Webcam App by Pavel Khlebovich](#ip-webcam-app-by-pavel-khlebovich)
       * [config.json](#configjson-3)
    * [Ubiquiti AirCam (Generation 1, firmware v3.1.4.39), RPi 3](#ubiquiti-aircam-generation-1-firmware-v31439-rpi-3)
@@ -274,6 +277,28 @@ Tested from Linux. These camera's aren't that great and have difficulty holding 
 }
 ```
 ### Notes: Replace IPADDRESS, PASSWORD with your data. I could not get this working with RPi and ffmpeg-omx, but working successfully on a macOS installation
+
+# ReoLink Camera RLC-410 ([example](https://amzn.to/2mhS9mi)) (Should work with all ReoLink-Cams supporting RTSP) 
+## config.json
+```json
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name":"ReoLink",
+         "videoConfig":{
+            "source": "-rtsp_transport tcp -i rtsp://USER:PASSWORD@XXX.XXX.XXX.XXX:XXX/h264Preview_01_main",
+            "stillImageSource": "-i http://XXX.XXX.XXX.XXX:XXXX/image.jpeg",
+            "maxStreams":2,
+            "maxWidth":1280,
+            "maxHeight":720,
+            "maxFPS":30
+         }
+      }
+   ]
+}
+```
+### Notes: Replace IPADRESS, PASSWORD etc with your values. Port stays the same for usual. For the stillImageSource I used a motioneyeos implementation, but you can just use a snapshot image of the Reolink camera or don't use stillImageSource (it is optional) You can install omx.
 
 
 # IP Webcam App by Pavel Khlebovich
