@@ -2,9 +2,11 @@ With iOS 13 the ability to create Photo Notifications by placing a contact, or m
 
 With the workaround, a dummy switch and motion sensor are created as part of the camera.  And by turning on the switch, it will trigger the dummy motion sensor, which will then send a Photo Notification to your iPhone/iPad.  To turn on the switch, you can create an automation from your real motion sensor, and have it turn on the dummy switch attached to the camera.
 
+# Setup Instructions
+
 To enable the work around, add the option `"motion": true` to your homebridge-camera-ffmpeg configuration, then in the home app, enable notifications in the setup screen for your camera, then create the automation.
 
-Sample config.json with the motion option
+## Sample config.json with the motion option
 
 ```
 {
@@ -53,3 +55,10 @@ Sample config.json with the motion option
   "accessories": []
 }
 ```
+
+# FYI
+
+One side effect of the change is that each iOS device now sends an individual snapshot request when motion is detected, and this caused a mini DDOS attack on my camera.  During my last round of testing I counted 4 snapshot requests at once to my camera, where previously it was a single request.
+
+Just a heads up, as you may now encounter resource constraints on your homebridge instance or camera, if you have a lot of iOS devices.
+
