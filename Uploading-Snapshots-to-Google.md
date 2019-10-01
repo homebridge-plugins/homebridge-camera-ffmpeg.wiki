@@ -36,5 +36,4 @@ https://developers.google.com/drive/v3/web/quickstart/nodejs
 * In Step 1, download the configuration file into your .homebridge directory, and name it `client_secret.json`
 * Skip Step 2 and 3
 * And in step 4, from the homebridge-camera-ffmpeg directory, run `node quickstart.js`
-
-Then just follow steps a to c
+** Then just follow steps a to c
