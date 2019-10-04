@@ -108,6 +108,12 @@
    * [Official Raspberry Pi camera v1.3 connected to a different Raspberry Pi](#official-raspberry-pi-camera-v13-connected-to-another-raspi)
      * [Description](#description-2)      
      * [config.json](#configjson-38)
+   * [Reolink RLC-422](#reolink-camera-rlc-422)
+     * [config.json](#configjson-40)
+     * [Notes](#notes-5)
+   * [August Doorbell Cam V1](#august-doorbell-cam-version-1)
+     * [config.json](#configjson-41)
+     * [Notes](#notes-6)
 <!--te-->
 
 <!-- Please add your configurations below here -->
@@ -1431,3 +1437,54 @@ Cron job to pull the latest snapshot locally every minute
             ]
         }
 ```
+# ReoLink Camera RLC-422 
+## config.json
+```json
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name": "RLC 422",
+         "manufacturer": "Reolink",
+         "model": "RLC-422",
+         "serialNumber": "XXXXXX",
+         "videoConfig": {
+             "source": "-rtsp_transport tcp -I rtsp://USER:PASSWORD@XXX.XXX.XXX.XXX:XXX:554/h264Preview_01_main",
+             "stillImageSource": "-i http://XXX.XXX.XXX.XXX/cgi-bin/api.cgi?cmd=Snap&channel=0&user=USER&password=PASSWORD",
+             "maxStreams": 10,
+             "maxWidth": 1920,
+             "maxHeight": 1080,
+             "maxFPS": 30
+         }
+      }
+   ]
+}
+```
+### Notes
+Replace XXX.XXX.XXX.XXX, USER, PASSWORD etc with your values.
+
+# August Doorbell Cam Version 1 
+## config.json
+```json
+{
+   "platform":"Camera-ffmpeg",
+   "cameras":[
+      {
+         "name": "August",
+         "manufacturer": "August",
+         "model": "Doorbell Cam",
+         "serialNumber": "XXXXXXXXX",
+         "videoConfig": {
+             "source": "-rtsp_transport tcp -i rtsp://XXX.XXX.XXX.XXX:554/stream1",
+             "maxStreams": 10,
+             "maxWidth": 1920,
+             "maxHeight": 1080,
+             "maxFPS": 30
+         }
+      }
+   ]
+}
+```
+### Notes
+Replace XXX.XXX.XXX.XXX, etc with your values.
+August Doorbell Cam does not support still image option.
