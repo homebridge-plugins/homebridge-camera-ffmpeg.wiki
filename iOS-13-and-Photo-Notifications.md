@@ -6,7 +6,7 @@ With the workaround, a dummy switch and motion sensor are created as part of the
 
 To enable the work around, add the option `"motion": true` to your homebridge-camera-ffmpeg configuration, then in the home app, enable notifications in the setup screen for your camera, then create the automation.
 
-## Sample config.json with the motion option
+## 1. Sample config.json with the motion option
 
 ```
 {
@@ -55,6 +55,12 @@ To enable the work around, add the option `"motion": true` to your homebridge-ca
   "accessories": []
 }
 ```
+
+## 2. Create the automation
+
+In the home app on your phone, create an automation triggered when your Motion Sensor detects motion that turns on the switch created by your camera.
+
+![](https://user-images.githubusercontent.com/19808920/67992692-231a9180-fc14-11e9-85bf-87f4d72c9601.png)
 
 # FYI
 
