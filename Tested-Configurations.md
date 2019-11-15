@@ -319,10 +319,10 @@ Working through http
       "maxStreams":2,
       "maxWidth":640,
       "maxHeight":480,
-      "maxFPS":30
+      "maxFPS":30,
       "audio": true,
       "mapvideo": "0",
-      "mapaudio": "1",
+      "mapaudio": "1"
    }
 },
 
