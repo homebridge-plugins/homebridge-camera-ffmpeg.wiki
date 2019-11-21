@@ -1490,4 +1490,4 @@ Replace XXX.XXX.XXX.XXX, USER, PASSWORD etc with your values.
 ```
 ### Notes
 Replace XXX.XXX.XXX.XXX, etc with your values.
-August Doorbell Cam does not support still image option.
+August Doorbell Cam does support still image option.
