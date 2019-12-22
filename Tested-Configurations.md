@@ -114,6 +114,9 @@
    * [August Doorbell Cam V1](#august-doorbell-cam-version-1)
      * [config.json](#configjson-41)
      * [Notes](#notes-6)
+   * [ESP32-Cam](#esp32-cam-module)
+     * [config.json](#configjson-42)
+     * [Notes](#notes-7)
 <!--te-->
 
 <!-- Please add your configurations below here -->
