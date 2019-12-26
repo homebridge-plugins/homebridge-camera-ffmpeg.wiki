@@ -491,9 +491,12 @@ Works for both DCS-2332L and DCS2330L on Mac Mini late 2009 (MacOS El Capitan 10
 ```
 
 # D-Link ip camera (DCS-5222LB1)
-### Notes: Replace IPADDRESS XX.XX.XX.XX, USER and PASSWORD with your data.
+
+Notes: Replace IPADDRESS XX.XX.XX.XX, USER and PASSWORD with your data.
 
 ## config.json
+
+```json
 {
             "name": "D-LINK CAMERA",
             "cameras": [
