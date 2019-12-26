@@ -42,6 +42,7 @@
          * [Video profile 1](#video-profile-1)
          * [Video profile 2](#video-profile-2)
       * [config.json](#configjson-10)
+   * [D-Link ip camera (DCS-5222LB1)](#d-link-ip-camera-dcs-5222lb1)
    * [Generic Chinese DVR (Anran DVR)](#generic-chinese-dvr-anran-dvr)
       * [config.json](#configjson-11)
    * [Doorbird Video Doorbell - Full](#doorbird-video-doorbell---full)
@@ -487,6 +488,34 @@ Works for both DCS-2332L and DCS2330L on Mac Mini late 2009 (MacOS El Capitan 10
    }
 },
 
+```
+
+# D-Link ip camera (DCS-5222LB1)
+### Notes: Replace IPADDRESS XX.XX.XX.XX, USER and PASSWORD with your data.
+
+## config.json
+{
+            "name": "D-LINK CAMERA",
+            "cameras": [
+                {
+                    "name": "DCS-5222LB",
+                    "videoConfig": {
+                        "source": "-rtsp_transport tcp -i rtsp://USER:PASSWORD@XX.XX.XX.XX/live1.sdp",
+                        "stillImageSource": "-i http://USER:PASSWORD@XX.XX.XX.XX/image/jpeg.cgi",
+                        "maxStreams": 4,
+                        "maxWidth": 1280,
+                        "maxHeight": 720,
+                        "maxFPS": 30,
+                        "maxBitrate": 300,
+                        "vcodec": "h264_omx",
+                        "packetSize": 564,
+                        "audio": true,
+                        "debug": false
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        },
 ```
 
 # Generic Chinese DVR (Anran DVR)
