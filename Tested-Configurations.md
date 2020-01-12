@@ -6,6 +6,7 @@
 <!--ts-->
 
    * [Locating URL paths for cameras](#locating-url-paths-for-cameras)
+   * [Reolink RLC-410W + Raspberry Pi 4]
    * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
    * [Alptop AT-200B](#alptop-at-200b)
    * [Avtech MDR751B DVR](#avtech-mdr751b-dvr)
@@ -128,7 +129,9 @@ ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.asp
 
 If you don’t know, or can’t find this information, start with this website.
 
-# Reolink RLC-410W + Raspberry Pi 4
+**# Reolink RLC-410W + Raspberry Pi 4**
+- second camera in config.json often appears as offline in Home
+- all appeared to work better when    "videoProcessor": "/usr/bin/ffmpeg",
 ```
 "bridge": {
         "name": "Homebridge",
@@ -165,7 +168,7 @@ If you don’t know, or can’t find this information, start with this website.
         },
         {
             "name": "Camera ffmpeg",
-            "vidoProcessor": "/usr/bin/ffmpeg",
+            "videoProcessor": "/usr/bin/ffmpeg",
             "cameras": [
                 {
                     "name": "Front Door Camera",
