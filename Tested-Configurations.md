@@ -128,6 +128,88 @@ ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.asp
 
 If you don’t know, or can’t find this information, start with this website.
 
+# Reolink RLC-410W + Raspberry Pi 4
+```
+"bridge": {
+        "name": "Homebridge",
+        "username": "###",
+        "port": 51826,
+        "pin": "###"
+    },
+    "accessories": [
+        {
+            "name": "dummy",
+            "stateful": false,
+            "reverse": false,
+            "time": 1000,
+            "accessory": "DummySwitch"
+        }
+    ],
+    "platforms": [
+        {
+            "name": "Config",
+            "port": 8080,
+            "auth": "form",
+            "theme": "auto",
+            "restart": "sudo -n systemctl restart homebridge",
+            "tempUnits": "c",
+            "sudo": true,
+            "log": {
+                "method": "systemd",
+                "path": "/var/log/homebridge.log"
+            },
+            "accessoryControl": {
+                "debug": true
+            },
+            "platform": "config"
+        },
+        {
+            "name": "Camera ffmpeg",
+            "vidoProcessor": "/usr/bin/ffmpeg",
+            "cameras": [
+                {
+                    "name": "Front Door Camera",
+                    "manufacturer": "Reolink",
+                    "model": "RLC-410W",
+                    "videoConfig": {
+                        "source": "-re -i rtsp:// ###@###:554/h264Preview_01_sub",
+                        "stillImageSource": "-i http:// ###/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=###",
+                        "maxStreams": 5,
+                        "maxWidth": 1280,
+                        "maxHeight": 720,
+                        "maxFPS": 15,
+                        "maxBitrate": 300,
+                        "vcodec": "libx264",
+                        "packetSize": 1316,
+                        "audio": false,
+                        "debug": true
+                    }
+                },
+                {
+                    "name": "Driveway Camera",
+                    "manufacturer": "Reolink",
+                    "model": "RLC-410W",
+                    "videoConfig": {
+                        "source": "-re -i rtsp:// ###@###:554/h264Preview_01_sub",
+                        "stillImageSource": "-i http:// ###/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=###",
+                        "maxStreams": 5,
+                        "maxWidth": 1280,
+                        "maxHeight": 720,
+                        "maxFPS": 15,
+                        "maxBitrate": 300,
+                        "vcodec": "libx264",
+                        "packetSize": 1316,
+                        "audio": false,
+                        "debug": true
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        }
+    ]
+}
+```
+
 # Hikam S5 + Raspberry Pi2
 - using homebridge-camera-ffmpeg-omx from legotheboss
 - removed "-tune zerolatency" from ffmpeg.js (invalid option for my installation)
