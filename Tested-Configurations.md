@@ -131,7 +131,7 @@ If you don’t know, or can’t find this information, start with this website.
 
 **# Reolink RLC-410W + Raspberry Pi 4**
 - second camera in config.json often appears as offline in Home
-- all appeared to work better when    "videoProcessor": "/usr/bin/ffmpeg",
+- all appeared to work better when    "videoProcessor": "/usr/bin/ffmpeg" added to config.json
 ```
 "bridge": {
         "name": "Homebridge",
