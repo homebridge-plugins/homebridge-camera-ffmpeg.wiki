@@ -256,7 +256,7 @@ Server running on windows 10.
 ```
 
 # Avtech AVM542B
-Server on Synology with Docker from [here](https://github.com/oznu/homebridge-syno-spk#how-to-install) by @oznu
+Server on Synology with Docker via oznu's homebridge-syno-spk
 ```
 {
   "name": "AVM542B",
