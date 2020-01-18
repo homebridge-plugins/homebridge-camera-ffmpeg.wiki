@@ -10,6 +10,7 @@
    * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
    * [Alptop AT-200B](#alptop-at-200b)
    * [Avtech MDR751B DVR](#avtech-mdr751b-dvr)
+   * [Avtech AVM542B](#avtech-avm542b)
    * [Blue Iris](#blue-iris)
    * [MotionEyeOS](#motioneyeos)
    * [tested Amcrest IP2M-841](#tested-amcrest-ip2m-841)
@@ -252,6 +253,25 @@ Server running on windows 10.
   "maxHeight": 480,
   "maxFPS": 30
  }
+```
+
+# Avtech AVM542B
+Server on Synology with Docker from [here](https://github.com/oznu/homebridge-syno-spk#how-to-install) by @oznu
+```
+{
+  "name": "AVM542B",
+  "motion": false,
+  "manufacturer": "Avtech",
+  "model": "AVM-542B",
+  "videoConfig": {
+    "source": "-rtsp_transport tcp -re -i rtsp://admin:password@192.168.1.1/live/video/profile1",
+    "maxStreams": 2,
+    "maxWidth": 1920,
+    "maxHeight": 1080,
+    "maxBitrate": 500,
+    "maxFPS": 5
+  }
+}
 ```
 
 # Blue Iris
