@@ -1659,3 +1659,26 @@ August Doorbell Cam does support still image option.
 Replace XXX.XXX.XXX.XXX, etc with your values.
 This is the config for the ESP32-Cam "CameraWebServer" example provided by espressif. Setup your Arduino IDE accordingly: https://github.com/espressif/arduino-esp32/tree/master/docs/arduino-ide
 You will just add your Wifi SSID and select camera model in the source code.
+
+# Lorex LHV2008
+## config.json
+```json
+{
+            "platform": "Camera-ffmpeg",
+            "name": "Camera ffmpeg",
+            "cameras": [
+                {
+                    "name": "CamName",
+                    "videoConfig": {
+                        "source": "-i rtsp://username:password@XXX.XXX.XXX.XXX:554/cam/realmonitor?channel=1&subtype=1",
+                        "maxStreams": 2,
+                        "maxWidth": 1080,
+                        "maxHeight": 720,
+                        "maxFPS": 15
+                    }
+                }
+```
+### Notes
+Replace XXX.XXX.XXX.XXX, etc with your values.
+This is the config for the Lorex LHV2008. 
+
