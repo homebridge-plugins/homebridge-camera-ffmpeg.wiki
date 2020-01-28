@@ -4,6 +4,9 @@ A suggested compilation configuration for ffmpeg on RasPi with enabled hardware 
 # install build tools
 sudo apt-get install git pkg-config autoconf automake libtool libx264-dev
 
+# (optional) if you need alsa support you will need the ALSA runtime library 
+sudo apt-get install libasound2-dev
+
 # download and build fdk-aac
 git clone https://github.com/mstorsjo/fdk-aac.git
 cd fdk-aac
