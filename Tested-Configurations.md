@@ -1618,10 +1618,11 @@ Replace XXX.XXX.XXX.XXX, USER, PASSWORD etc with your values.
          "model": "Doorbell Cam",
          "serialNumber": "XXXXXXXXX",
          "videoConfig": {
-             "source": "-rtsp_transport tcp -i rtsp://XXX.XXX.XXX.XXX:554/stream1",
+             "source": "-rtsp_transport tcp -i rtsp://admin:password@XXX.XXX.XXX.XXX:554/stream0",
+             "stillImageSource": "-skip_frame nokey -i rtsp://admin:password@xxx.xxx.xxx.xxx:554/live/stream1 -frames:v 1",
              "maxStreams": 10,
-             "maxWidth": 1920,
-             "maxHeight": 1080,
+             "maxWidth": 1280,
+             "maxHeight": 960,
              "maxFPS": 30
          }
       }
@@ -1630,7 +1631,7 @@ Replace XXX.XXX.XXX.XXX, USER, PASSWORD etc with your values.
 ```
 ### Notes
 Replace XXX.XXX.XXX.XXX, etc with your values.
-August Doorbell Cam does support still image option.
+Important that use make sure the live video is on stream0 and still is on stream1.
 
 # ESP32-Cam Module
 ## config.json
