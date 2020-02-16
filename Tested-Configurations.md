@@ -77,6 +77,8 @@
       * [config.json](#configjson-22)
    * [Wyzecam V1 with Raspberry Pi 3 Model B Rev 1.2](#wyzecam-v1-with-raspberry-pi-3-model-b-rev-12)
       * [config.json](#configjson-23)
+   * [WyzeCam V2 with Raspberry Pi 4 Model B](#wyzecam-v2-with-raspberry-pi-4-model-b)
+      * [config.json](#configjson-26)
    * [Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2](#raspberry-pi-zero-w--jessie--and-official-camera-module-v2)
       * [config.json (credits <a href="https://github.com/KhaosT/homebridge-camera-ffmpeg/issues/22">@GeorgViehoever </a>)](#configjson-credits-georgviehoever-)
    * [IeGeek IP camera with Raspberry Pi 3 Model B](#iegeek-ip-camera-with-raspberry-pi-3-model-b)
@@ -1029,6 +1031,7 @@ I run this config for my 3 Cams.
    ]
 }
 ```
+
 # Wyzecam V1 with Raspberry Pi 3 Model B Rev 1.2
 
 Replica of the Xiaomi Xiaofang (Small White Square)
@@ -1054,6 +1057,27 @@ The rest of the `config.json` file is similar to the above Xioami Xiaofang `conf
       }
     }
   ]
+}
+```
+
+# WyzeCam V2 with Raspberry Pi 4 Model B
+
+As described in this [blog post](https://medium.com/dirigible/wyze-cam-homekit-58c4878c4124), I was able to get the WyzeCam V2 streaming to HomeKit with no transcoding and no custom compiling required using the following settings.
+
+## config.json
+```json
+{
+    "platform": "Camera-ffmpeg",
+    "cameras": [
+        {
+            "name": "Wyze Cam",
+            "videoConfig": {
+                "source": "-i rtsp://username:password@192.168.0.100/live",
+                "stillImageSource": "-i rtsp://username:password@192.168.0.100/live -vframes 1 -r 1",
+                "vcodec": "copy"
+            }
+        }
+    ]
 }
 ```
 
