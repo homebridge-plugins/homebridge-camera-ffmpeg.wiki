@@ -1,4 +1,4 @@
-# FFMPEG for Homebridge Plugins
+# FFMPEG for Homebridge
 
 Thanks to [@oznu](https://github.com/oznu) and his project [ffmpeg for homebridge](https://github.com/oznu/ffmpeg-for-homebridge) which provides static `ffmpeg` binaries for multiple platforms and architectures for use with [Homebridge](https://github.com/nfarina/homebridge).
 
