@@ -1,6 +1,7 @@
 For Synology Surveillance Station
 Link for source and stillImageSource are generate by Surveillance Station, right clic on camera and select "Share streaming Path"
 
+`
 {
    "platform":"Camera-ffmpeg",
    "cameras":[
@@ -18,3 +19,4 @@ Link for source and stillImageSource are generate by Surveillance Station, right
       }
    ]
 }
+`
