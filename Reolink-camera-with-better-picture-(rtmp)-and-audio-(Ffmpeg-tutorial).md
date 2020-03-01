@@ -33,11 +33,13 @@ sudo apt-get update
 It will update some package lists and give two errors. W: GPG error and W: Duplicate sources… We’ll deal with those next…
 
 sudo apt-get install deb-multimedia-keyring
+
 y confirm install without verification
 
 sudo apt-get update
 
 Now we need to install all the development libraries required to build FFMPEG. From sudo to libvorbis-dev is is all one line.
+
 sudo apt-get install libfdk-aac-dev libmp3lame-dev libx264-dev libxvidcore-dev libgsm1-dev libtheora-dev libvorbis-dev
 
 Now let’s get the FFMPEG files themselves.
@@ -61,10 +63,14 @@ sudo make
 This will show you what it is doing as it goes. There will be lots of scary messages you don’t understand. Best go and do something else. And best run the “sudo make” directly on the Pi if you can. If you do it by ssh you’ll have to leave your other computer on and connected until it finishes.
 
 Once compiled, the install is a fair bit faster.
+
 sudo make install
+
 sudo ldconfig
+
 sudo chown -R pi /home/ffmpeg
 
+------------------------------
 now in homebridge conf.
 add  "videoProcessor": "/home/ffmpeg/ffmpeg",
 to the setup like shown below...
