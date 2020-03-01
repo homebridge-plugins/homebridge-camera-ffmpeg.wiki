@@ -20,6 +20,7 @@ sudo nano /etc/apt/sources.list
 Then use the cursor keys to get to line 2 and add…
 
 deb http://www.deb-multimedia.org/ wheezy main non-free
+
 deb http://www.deb-multimedia.org/ jessie main
 
 Then
