@@ -76,7 +76,7 @@ testet with Logitech USB Cam and Reolink
                 {
                     "name": "Reolink1",
                     "videoConfig": {
-                        "source": "-i rtmp://192.168.178.93/bcs/channel0_ext.bcs?channel=0&stream=2&user=admin&password=XXX -map 0 -dn -an -flags -global_header",
+                        "source": "-i rtmp://192.168.178.93/bcs/channel0_ext.bcs?channel=0&stream=2&user=admin&password=XXX -map 0 -dn -flags -global_header",
                         "stillImageSource": "-i http://192.168.178.93/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=XXX",
                         "maxStreams": 2,
                         "maxWidth": 1280,
