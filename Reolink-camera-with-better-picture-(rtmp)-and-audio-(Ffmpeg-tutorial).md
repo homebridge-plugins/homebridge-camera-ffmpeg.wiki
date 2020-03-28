@@ -90,7 +90,7 @@ Note that the following command from `sudo` to `--enable-nonfree` is all one con
 $ sudo ./configure --enable-libmp3lame --enable-libtheora --enable-libx264 --enable-libgsm --enable-postproc --enable-libxvid --enable-libfdk-aac --enable-pthreads --enable-libvorbis --enable-gpl --enable-nonfree
 ```
 
-After a minute or so, you will get a warning about pkg-config not found. Ignore it. It’ll still work. Now to compile. :)
+After a minute or so, you will get a warning about `pkg-config not found`. Ignore it. It’ll still work. Now to compile. :)
 
 **WARNING!** Once you press `ENTER` for the `sudo make` command it will tie up your Pi4 for **about 1.5 hours** until the compile is finished. (If you are accessing your Pi via ssh, you might want to run it via screen, so you can detach and reattach without killing the process.)
 
