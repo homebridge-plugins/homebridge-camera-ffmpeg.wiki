@@ -1,1 +1,1 @@
-Many a lot - that's so much faster!
+Thanks a lot - that's so much faster!
