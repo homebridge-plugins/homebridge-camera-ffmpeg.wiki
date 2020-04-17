@@ -123,7 +123,7 @@
      * [config.json](#configjson-42)
      * [Notes](#notes-7)
    * [UNV Uniview Model-NVR301-04LB-P4](#unv-uniview)
-   * [TP-Link C200)
+   * [TP-Link C200]
 
 <!--te-->
 
