@@ -1751,7 +1751,7 @@ U-Code Off
 ]
 ```
 
-# TP-Link
+# TP-Link C200
 Model C 200
 
 ## config.json
