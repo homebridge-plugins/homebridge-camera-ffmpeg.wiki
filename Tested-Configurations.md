@@ -6,7 +6,7 @@
 <!--ts-->
 
    * [Locating URL paths for cameras](#locating-url-paths-for-cameras)
-   * [Reolink RLC-410W + Raspberry Pi 4]
+   * [HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4]
    * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
    * [Alptop AT-200B](#alptop-at-200b)
    * [Avtech MDR751B DVR](#avtech-mdr751b-dvr)
@@ -135,89 +135,52 @@ ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.asp
 
 If you don’t know, or can’t find this information, start with this website.
 
-**# Reolink RLC-410W + Raspberry Pi 4**
-- second camera in config.json often appears as offline in Home
-- all appeared to work better when    "videoProcessor": "/usr/bin/ffmpeg" added to config.json
-```
-"bridge": {
-        "name": "Homebridge",
-        "username": "###",
-        "port": 51826,
-        "pin": "###"
-    },
-    "accessories": [
-        {
-            "name": "dummy",
-            "stateful": false,
-            "reverse": false,
-            "time": 1000,
-            "accessory": "DummySwitch"
-        }
-    ],
-    "platforms": [
-        {
-            "name": "Config",
-            "port": 8080,
-            "auth": "form",
-            "theme": "auto",
-            "restart": "sudo -n systemctl restart homebridge",
-            "tempUnits": "c",
-            "sudo": true,
-            "log": {
-                "method": "systemd",
-                "path": "/var/log/homebridge.log"
-            },
-            "accessoryControl": {
-                "debug": true
-            },
-            "platform": "config"
-        },
-        {
-            "name": "Camera ffmpeg",
-            "videoProcessor": "/usr/bin/ffmpeg",
-            "cameras": [
-                {
-                    "name": "Front Door Camera",
-                    "manufacturer": "Reolink",
-                    "model": "RLC-410W",
-                    "videoConfig": {
-                        "source": "-re -i rtsp:// ###@###:554/h264Preview_01_sub",
-                        "stillImageSource": "-i http:// ###/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=###",
-                        "maxStreams": 5,
-                        "maxWidth": 1280,
-                        "maxHeight": 720,
-                        "maxFPS": 15,
-                        "maxBitrate": 300,
-                        "vcodec": "libx264",
-                        "packetSize": 1316,
-                        "audio": false,
-                        "debug": true
-                    }
-                },
-                {
-                    "name": "Driveway Camera",
-                    "manufacturer": "Reolink",
-                    "model": "RLC-410W",
-                    "videoConfig": {
-                        "source": "-re -i rtsp:// ###@###:554/h264Preview_01_sub",
-                        "stillImageSource": "-i http:// ###/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=###",
-                        "maxStreams": 5,
-                        "maxWidth": 1280,
-                        "maxHeight": 720,
-                        "maxFPS": 15,
-                        "maxBitrate": 300,
-                        "vcodec": "libx264",
-                        "packetSize": 1316,
-                        "audio": false,
-                        "debug": true
-                    }
-                }
-            ],
-            "platform": "Camera-ffmpeg"
-        }
-    ]
+# HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4]
+- 7 cameras working as expected.  Copy vcodec seems smoother but the other option here working fine with ultrafast option chosen
+
+{
+"platform": "Camera-ffmpeg",
+"cameras": [
+{
+"name": "Camera Driveway",
+"videoConfig": {
+"source": "-rtsp_transport tcp -re -i rtsp://admin:lola9698@192.168.1.241:554/h264Preview_01_main",
+"stillImageSource": "-i http://192.168.1.241/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=pwd",
+"maxStreams": 2,
+"maxWidth": 1280,
+"maxHeight": 720,
+"maxFPS": 30,
+"maxBitrate": 300,
+"vcodec": "copy",
+"packetSize": 1316,
+"audio": false,
+"debug": true
 }
-```
+}
+]
+},
+{
+"platform": "Camera-ffmpeg",
+"cameras": [
+{
+"name": "Camera Living Room",
+"videoConfig": {
+"source": "-rtsp_transport tcp -re -i rtsp://user:pwd@192.168.1.221/cam/realmonitor?channel=1&subtype=00&authbasic=YWRtaW46bG9sYTk2OTg=",
+"stillImageSource": "-i http://user:pwd@192.168.1.221/cgi-bin/snapshot.cgi?1",
+"maxStreams": 2,
+"maxWidth": 1280,
+"maxHeight": 720,
+"maxFPS": 15,
+"maxBitrate": 300,
+"vcodec": "libx264 -preset ultrafast",
+"packetSize": 1316,
+"audio": false,
+"debug": true
+}
+}
+]
+},
+
 
 # Hikam S5 + Raspberry Pi2
 - using homebridge-camera-ffmpeg-omx from legotheboss
