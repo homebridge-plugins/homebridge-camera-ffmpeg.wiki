@@ -135,7 +135,7 @@ ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.asp
 
 If you don’t know, or can’t find this information, start with this website.
 
-# HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4]
+# HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4
 - 7 cameras working as expected.  Copy vcodec seems smoother but the other option here working fine with ultrafast option chosen
 
 {
