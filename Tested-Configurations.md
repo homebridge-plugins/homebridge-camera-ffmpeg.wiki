@@ -142,7 +142,7 @@ If you don’t know, or can’t find this information, start with this website.
 "platform": "Camera-ffmpeg",
 "cameras": [
 {
-"name": "Camera Driveway",
+"name": "Camera Driveway Reolink",
 "videoConfig": {
 "source": "-rtsp_transport tcp -re -i rtsp://admin:lola9698@192.168.1.241:554/h264Preview_01_main",
 "stillImageSource": "-i http://192.168.1.241/cgi-bin/api.cgi?cmd=Snap&channel=0&rs=wuuPhkmUCeI9WG7C&user=admin&password=pwd",
@@ -163,7 +163,7 @@ If you don’t know, or can’t find this information, start with this website.
 "platform": "Camera-ffmpeg",
 "cameras": [
 {
-"name": "Camera Living Room",
+"name": "Camera Living Room Amcrest",
 "videoConfig": {
 "source": "-rtsp_transport tcp -re -i rtsp://user:pwd@192.168.1.221/cam/realmonitor?channel=1&subtype=00&authbasic=YWRtaW46bG9sYTk2OTg=",
 "stillImageSource": "-i http://user:pwd@192.168.1.221/cgi-bin/snapshot.cgi?1",
