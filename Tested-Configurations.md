@@ -1760,6 +1760,8 @@ Model C 200
             "cameras": [
                 {
                     "name": "CAMERANAME",
+                    "manufacturer": "Amcrest",
+                    "model": "IP4M-1026",
                     "videoConfig": {
                         "source": "-rtsp_transport tcp -re -i rtsp://admin:PASSWORD@IPADDRESS:554/cam/realmonitor?channel=1&subtype=0",
                         "stillImageSource": "-i http://admin:PASSWORD@IPADDRESS/cgi-bin/snapshot.cgi?chn=1",
@@ -1771,7 +1773,7 @@ Model C 200
                         "vcodec": "libx264 -preset ultrafast",
                         "packetSize": 1316,
                         "audio": false,
-                        "debug": true
+                        "debug": false
                     }
                 }
             ]
