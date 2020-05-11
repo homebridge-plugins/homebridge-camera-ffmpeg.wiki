@@ -125,7 +125,7 @@
    * [UNV Uniview Model-NVR301-04LB-P4](#unv-uniview)
    * [TP-Link C200](#tp-link-c200)
    * [Amcrest IP4M-1026](#amcrest-ip4m-1026)
-   * [Ubiquiti UVC G3](#ub-uvc-g3)
+   * [Ubiquiti UVC G3](#ubiquiti-uvc-g3)
 
 
 <!-- Please add your configurations below here -->
@@ -1788,7 +1788,7 @@ Model C 200
 ## config.json
 ```json
 {
-        "name": "Gate Camera",
+        "name": "CCTV Camera",
         "manufacturer": "Ubiquiti",
         "model": "UVC G3",
         "serialNumber": "XYZXYZYZY",
