@@ -126,6 +126,7 @@
    * [TP-Link C200](#tp-link-c200)
    * [Amcrest IP4M-1026](#amcrest-ip4m-1026)
    * [Ubiquiti UVC G3](#ubiquiti-uvc-g3)
+   * [Amcrest IPM-HX1B with MP4 Passthrough](#amcrest-ipm-hx1b-withmp4-passthrough)
 
 
 <!-- Please add your configurations below here -->
@@ -1808,4 +1809,27 @@ Model C 200
   ],
 
 }
+```
+
+# Amcrest IPM-HX1B with MP4 Passthrough
+
+## config.json
+```json
+{
+	"name": "Camera",
+	"motion": true,
+	"videoConfig": {
+		"source": "-i rtsp://admin:PASSWORD@192.168.1.2/cam/realmonitor?channel=1&subtype=0",
+		"stillImageSource": "-i http://admin:PASSWORD@192.168.1.2/cgi-bin/snapshot.cgi",
+		"maxStreams": 2,
+		"maxWidth": 1280,
+		"maxHeight": 960,
+		"maxFPS": 30,
+		"audio": true,
+		"preserveRatio": "W",
+		"vcodec": "copy",
+		"acodec": "copy"
+	}
+}
+
 ```
