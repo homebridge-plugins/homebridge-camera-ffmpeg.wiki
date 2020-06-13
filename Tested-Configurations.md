@@ -1887,7 +1887,7 @@ Model C 200
 
 # Synology Surveillance Station
 
-If your Synology is already recording the cameras stream then you can connect to its output stream rather than having 2 things connected to the camera. Replace key in URL or copy it from Surveillance Station. This config does not currently do hardware encoding, on a DS218+ you will see 50% CPU usage when viewing live stream in Home app. Not sure why the stream has to be re-encoded given it is already h264 maybe for encryption.
+When using Surveillance Station to connect and record the camera there is no point in homebridge also connecting when it can simply connect to Surveillance Station's shared stream locally. Find the URL in Surveillance Station, IP Camera, right click camera, share stream path. By default this plugin is set to re-encode the video stream but that is a serious problem because the Alpine docker container cannot do hardware encoding of the video so when viewing the stream through the home app it destroys the Synology's CPU as it does software encoding. Since the Surveillance Station stream is already h264 the solution is for this plugin to just forward the existing stream and not re-encode it, that is done by setting the vcodec to copy.
 
 ## config.json
 ```json
@@ -1903,6 +1903,7 @@ If your Synology is already recording the cameras stream then you can connect to
                         "maxHeight": 1080,
                         "maxFPS": 30,
                         "maxBitrate": 3000,
+                        "vcodec": "copy",
                         "audio": true
                     }
                 }
