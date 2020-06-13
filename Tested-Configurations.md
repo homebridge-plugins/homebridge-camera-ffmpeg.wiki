@@ -1883,3 +1883,33 @@ Model C 200
 }
 
 ```
+
+
+# Synology Surveillance Station
+
+If your Synology is already recording the cameras stream then you can connect to its output stream rather than having 2 things connected to the camera. Replace key in URL or copy it from Surveillance Station. This config does not currently do hardware encoding, on a DS218+ you will see 50% CPU usage when viewing live stream in Home app. Not sure why the stream has to be re-encoded given it is already h264 maybe for encryption.
+
+## config.json
+```json
+{
+"platforms": [
+        {
+            "cameras": [
+                {
+                    "name": "My Camera",
+                    "videoConfig": {
+                        "source": "-re -i rtsp://syno:1234567890abcdef1234567890abcdef@localhost:554/Sms=1.unicast",
+                        "maxWidth": 1920,
+                        "maxHeight": 1080,
+                        "maxFPS": 30,
+                        "maxBitrate": 3000,
+                        "audio": true
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        }
+    ]
+}
+
+```
