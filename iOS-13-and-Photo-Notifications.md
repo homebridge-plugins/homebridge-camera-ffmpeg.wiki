@@ -68,6 +68,8 @@ In the home app on your phone, create an automation triggered when your Motion S
 
 In issue #363 it was identified that if the plugin/camera is slow to respond to the snapshot request, HomeKit will send the notification without the photo.  Have not determined what the timeout is for the photo yet.
 
+Also be sure that you only have notifications enabled in the camera's settings and not on the external motion sensor that triggers your automation. Otherwise you will receive a notification from the external motion sensor first and this does not have a photo attached but it obscures the subsequent notification from the camera that does have a photo.
+
 # FYI
 
 One side effect of the change is that each iOS device now sends an individual snapshot request when motion is detected, and this caused a mini DDOS attack on my camera.  During my last round of testing I counted 4 snapshot requests at once to my camera, where previously it was a single request.
