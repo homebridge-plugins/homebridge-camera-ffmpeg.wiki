@@ -102,6 +102,7 @@
    * [SecuritySpy for MacOs](#securityspy-for-macos)
    * [EZVIZ Mini Plus](#ezviz-mini-plus)
          * [config.json](#configjson-33)
+   * [EZVIZ C1C 720P](#ezviz-C1C-720P)
    * [Digoo DG-W02F](#Digoo-DG-W02F)
    * [V380 Cloudcam](#V380-Cloudcam)
    * [Pi Camera V2](#Pi-Camera-V2)
