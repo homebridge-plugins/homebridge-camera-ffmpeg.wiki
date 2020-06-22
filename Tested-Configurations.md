@@ -1378,6 +1378,32 @@ Camera password is the 6 character verification code printed on the back of each
                      }
                  }
 ```
+# EZVIZ C1C 720P
+
+[Product Page](https://www.ezvizlife.com/uk/product/mini-plus/916)
+
+Everithing just said about the Ezviz mini plus model is true for the C1C but with a 1280x720 pixel resolution.
+
+Camera password is the 6 character verification code printed on the back of each camera, too. Sorry, I haven't found a StillImageSource valid string yet
+
+### config.json
+
+```
+
+"platform": "Camera-ffmpeg",
+             "cameras": [
+    {
+        "name": "CAMERA NAME",
+        "videoConfig": {
+            "source": "-re -i rtsp://admin:password@nn.nn.nn.nn:554/h264_stream",
+            "maxStreams": 2,
+            "maxWidth": 1280,
+            "maxHeight": 720,
+            "vcodec": "h264_omx"
+        }
+    }
+]
+```
 # Digoo DG-W02F
 Working through RTSP on RaspberryPi
 ## config.json
