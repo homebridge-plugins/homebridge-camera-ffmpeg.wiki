@@ -128,6 +128,7 @@
    * [Amcrest IP4M-1026](#amcrest-ip4m-1026)
    * [Ubiquiti UVC G3](#ubiquiti-uvc-g3)
    * [Amcrest IPM-HX1B with MP4 Passthrough](#amcrest-ipm-hx1b-withmp4-passthrough)
+   * [SZSINOCAM IP ONVIF](#szsinocam-ip-onvif)
 
 
 <!-- Please add your configurations below here -->
@@ -1941,3 +1942,19 @@ When using Surveillance Station to connect and record the camera there is no poi
 }
 
 ```
+
+# Szsinocam ip onvif
+- using homebridge-camera-ffmpeg
+- authentication for rtsp disabled in camera config
+
+ {
+ "name": "Name",
+ "manufacturer": "SZSINOCAM ",
+"model": "IPCAM",
+"motion": false, 
+"videoConfig": 
+               {"source": "-rtsp_transport tcp -re -i rtsp://IP:554/ucast/11", 
+                 "maxFPS": 20,
+                 "vcodec": "h264",
+                  "debug": false
+                    }
