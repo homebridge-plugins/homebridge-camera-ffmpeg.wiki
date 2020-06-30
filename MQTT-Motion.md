@@ -30,3 +30,5 @@ You must add `_`  to your camera if you have space in the name, `Camera_Name`.
   ]
 }
 ```
+
+Available Starting with `v2.1.0`
