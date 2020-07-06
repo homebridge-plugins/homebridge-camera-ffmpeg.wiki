@@ -1,22 +1,18 @@
-Just publish to topic, no message, `homebridge/motion/#`.
-You must add `_`  to your camera if you have space in the name, `Camera_Name`.
+Just publish to topic `homebridge/motion` with the camera name as the message to trigger the motion sensor.
 
-- With # you look all topics after homebridge/motion
-  - So for that homebridge/motion/camera1 camera1 must exactly the same that accessory.displayName
-    - When mqtt see homebridge/motion/camera1 motion detect on camera1
-    - when mqtt see homebridge/motion/camera2 motion detect on camera2
-
+If you publish a message with the camera name to `homebridge/motion/reset` it will reset the motion sensor. If you plan to use this function, it is recommended to set `motionTimeout` under the camera to `-1` to disable the automatic reset of the motion sensor.
 
 
 ```
 {
   "platform": "Camera-ffmpeg",
   "mqtt": "127.0.0.1",
-  "topics": "homebridge/motion/#",
+  "topics": "homebridge/motion",
   "cameras": [
     {
       "name": "Camera name",
       "motion": true,
+      "motionTimeout": 1,
       "videoConfig": {
         "source": "-re -i http://10.0.0.1",
         "stillImageSource": "-i http://10.0.0.1",
