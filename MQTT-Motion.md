@@ -7,7 +7,7 @@ If you publish a message with the camera name to `homebridge/motion/reset` it wi
 {
   "platform": "Camera-ffmpeg",
   "mqtt": "127.0.0.1",
-  "topics": "homebridge/motion",
+  "topic": "homebridge/motion",
   "cameras": [
     {
       "name": "Camera name",
