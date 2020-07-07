@@ -124,6 +124,7 @@
      * [config.json](#configjson-42)
      * [Notes](#notes-7)
    * [UNV Uniview Model-NVR301-04LB-P4](#unv-uniview)
+   * [TP-Link C100](#tp-link-c100)
    * [TP-Link C200](#tp-link-c200)
    * [Amcrest IP4M-1026](#amcrest-ip4m-1026)
    * [Ubiquiti UVC G3](#ubiquiti-uvc-g3)
@@ -1743,6 +1744,37 @@ U-Code Off
     }
 ]
 ```
+# TP-Link C100
+Model C 100
+
+## config.json
+```json
+{
+            "cameras": [
+                {
+                    "name": "TP-Link Camera C100",
+                    "manufacturer": "TP-Link",
+                    "model": "C100",
+                    "motion": true,
+                    "videoConfig": {
+                        "source": "-rtsp_transport http -re -i rtsp://user:password@ip:554/stream1",
+                        "stillImageSource": "-rtsp_transport tcp -re -i rtsp://user:password@ip:554/stream1",
+                        "maxStreams": 2,
+                        "maxWidth": 1024,
+                        "maxHeight": 576,
+                        "maxFPS": 10,
+                        "maxBitrate": 300,
+                        "vcodec": "h264_omx",
+                        "packetSize": 188,
+                        "audio": true,
+                        "debug": true
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        }
+```
+
 
 # TP-Link C200
 Model C 200
