@@ -6,7 +6,7 @@
 <!--ts-->
 
    * [Locating URL paths for cameras](#locating-url-paths-for-cameras)
-   * [HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4](#HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4)
+   * [HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4](#hoobs--reolink-rlc-410w--amcrest-ip3m-hx2w--raspberry-pi-4)
    * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
    * [Alptop AT-200B](#alptop-at-200b)
    * [Avtech MDR751B DVR](#avtech-mdr751b-dvr)
@@ -140,9 +140,10 @@ ISpyConnect [maintains a large database](https://www.ispyconnect.com/sources.asp
 
 If you don’t know, or can’t find this information, start with this website.
 
-#HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4
+# HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4
 - 7 cameras working as expected.  Copy vcodec seems smoother but the other option here working fine with ultrafast option chosen
 
+```
 {
 "platform": "Camera-ffmpeg",
 "cameras": [
@@ -185,7 +186,7 @@ If you don’t know, or can’t find this information, start with this website.
 }
 ]
 },
-
+```
 
 # Hikam S5 + Raspberry Pi2
 - using homebridge-camera-ffmpeg-omx from legotheboss
