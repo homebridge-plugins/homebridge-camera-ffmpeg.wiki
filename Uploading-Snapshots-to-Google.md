@@ -1,3 +1,5 @@
+# Google Drive support was removed in v2.0.0
+
 This is an optional feature that will automatically store every snapshot taken to your Google Drive account as a photo.  This is very useful if you have motion sensor in the same room as the camera, as it will take a snapshot of whatever caused the motion sensor to trigger, and store the image on Google Drive and create a Picture Notification on your iOS device.
 
 The snapshots are stored in a folder called "Camera Pictures", and are named with camera name, date and time of the image.
