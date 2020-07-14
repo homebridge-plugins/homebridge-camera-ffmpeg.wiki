@@ -4,7 +4,7 @@ With the workaround, a dummy switch and motion sensor are created as part of the
 
 # Setup Instructions
 
-To enable the work around, add the option `"motion": true` to your homebridge-camera-ffmpeg configuration, then in the home app, enable notifications in the setup screen for your camera, then create the automation.
+To enable the work around, add the options `"motion": true` and `"switches": true` to your homebridge-camera-ffmpeg configuration, then in the home app, enable notifications in the setup screen for your camera, then create the automation.
 
 ## 1. Sample config.json with the motion option
 
@@ -28,6 +28,7 @@ To enable the work around, add the option `"motion": true` to your homebridge-ca
     "cameras": [{
       "name": "Test",
       "motion": true,
+      "switches": true,
       "videoConfig": {
        "source": "-f mjpeg -i http://test:8080/video",
         "stillImageSource": "-i http://test:8080/shot.jpg",
@@ -40,6 +41,7 @@ To enable the work around, add the option `"motion": true` to your homebridge-ca
     }, {
       "name": "TestDW",
       "motion": true,
+      "switches": true,
       "videoConfig": {
        "source": "-f mjpeg -i http://TestDW:8080/video",
         "stillImageSource": "-i http://TestDW:8080/shot.jpg",
