@@ -8,5 +8,5 @@ If this information isn’t available in your cameras manual or online documenta
 Navigated by selecting the camera manufacturer, then locating your model, it provides a list supported methods (MJPEG, FFMPEG, RTSP) for each camera, and the necessary URL’s (and querystrings) for accessing video, audio, and stills.
 
 ## Tips & Troubleshooting
-- If you get choppy playback for RTSP / H264 streams try adding `-rtsp_transport tcp` before your source URL, e.g. `-rtsp_transport tcp -re -i rtsp://192.168.2.26/ipcam_h264.sdp`
+- If you get choppy playback for RTSP / H264 streams try adding `-rtsp_transport tcp` before your source URL, e.g. `-rtsp_transport tcp -i rtsp://192.168.2.26/ipcam_h264.sdp`
 - You can also try lowering the packet size when you have choppy playback, use multiples of 188
