@@ -1,4 +1,4 @@
-# ## ### #  Tested Configurations
+ #  Tested Configurations
 
 <!-- This is a table of contents I generated with https://github.com/ekalinin/github-markdown-toc, no need to regenerate just add add a similar style entry for yours. -->
 
