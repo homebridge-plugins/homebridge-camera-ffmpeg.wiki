@@ -1,3 +1,7 @@
+### Setup
+
+Set `mqtt` in your config to be the host or IP of your MQTT broker. The MQTT client will not start without this set. You can also set `portmqtt` if your broker listens on a port other than the default 1883, or `topic` if you want to change the base topic to something besides the default of `homebridge`.
+
 ### Usage
 
 To trigger the motion sensor publish to topic `homebridge/motion` with the camera name as the message.
