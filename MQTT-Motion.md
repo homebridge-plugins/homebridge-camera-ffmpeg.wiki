@@ -23,7 +23,7 @@ Doorbell activation is also available by publishing to topic `homebridge/doorbel
       "motion": true,
       "motionTimeout": 1,
       "videoConfig": {
-        "source": "-re -i http://10.0.0.1",
+        "source": "-i http://10.0.0.1",
         "stillImageSource": "-i http://10.0.0.1",
         "maxStreams": 5,
         "maxWidth": 1280,
