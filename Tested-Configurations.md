@@ -1,4 +1,4 @@
-# Tested Configurations
+# ## ### #  Tested Configurations
 
 <!-- This is a table of contents I generated with https://github.com/ekalinin/github-markdown-toc, no need to regenerate just add add a similar style entry for yours. -->
 
@@ -6,6 +6,7 @@
 <!--ts-->
 
    * [Locating URL paths for cameras](#locating-url-paths-for-cameras)
+   * [Vstarcam C7824WIP](#Vstarcam-C7824WIP)
    * [HOOBS + Reolink RLC-410W + Amcrest IP3M-HX2W + Raspberry Pi 4](#hoobs--reolink-rlc-410w--amcrest-ip3m-hx2w--raspberry-pi-4)
    * [Hikam S5   Raspberry Pi2](#hikam-s5--raspberry-pi2)
    * [Alptop AT-200B](#alptop-at-200b)
@@ -1997,3 +1998,22 @@ When using Surveillance Station to connect and record the camera there is no poi
             ],
             "platform": "Camera-ffmpeg"
         }
+
+# Vstarcam C7824WIP
+- using homebridge-camera-ffmpeg 2.3.0
+- authentication for rtsp admin and camera password
+
+                {
+                    "name": "Entrance Camera",
+                    "motion": true,
+                    "switches": false,
+                    "motionTimeout": 35,
+                    "videoConfig": {
+                        "source": "-rtsp_transport udp -i rtsp://admin:yourpassword@cam-ip:10554/udp/av0_0",
+                        "stillImageSource": "-i http://cam-ip/img/snapshot.cgi?user=admin&pwd=yourpassword&res=0",
+                        "maxFPS": 25,
+                        "packetSize": 1316,
+                        "audio": true,
+                        "debug": false
+                    }
+                }
