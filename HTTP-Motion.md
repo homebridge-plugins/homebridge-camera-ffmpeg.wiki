@@ -1,3 +1,7 @@
+### Setup
+
+Set `porthttp` in your config to be whatever port you want the HTTP server to listen on. The server will not start without this set.
+
 ### Usage
 
 To trigger the motion sensor make an HTTP request to `http://hostname:port/motion?Camera%20Name` where the 'Camera%20Name' is the URL encoded name of the camera (so, for example, a space becomes %20).
