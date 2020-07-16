@@ -82,6 +82,9 @@
       * [config.json](#configjson-26)
    * [Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2](#raspberry-pi-zero-w--jessie--and-official-camera-module-v2)
       * [config.json (credits <a href="https://github.com/KhaosT/homebridge-camera-ffmpeg/issues/22">@GeorgViehoever </a>)](#configjson-credits-georgviehoever-)
+   * [Raspberry PI 3B ( Stretch ) and the WaveShare RPi Camera (H)](#raspberry-pi-3b--stretch--and-the-waveshare-rpi-camera-h)
+      * [config.json](#configjson-27)
+      * [notes](#notes-3)
    * [IeGeek IP camera with Raspberry Pi 3 Model B](#iegeek-ip-camera-with-raspberry-pi-3-model-b)
       * [config.json](#configjson-24)
    * [DBPOWER MEYE-155303-FBACE IPCAM with Raspberry Pi 3 Model B](#dbpower-meye-155303-fbace-ipcam-with-raspberry-pi-3-model-b)
@@ -1083,6 +1086,39 @@ Still image sometimes don't refresh in homekit App : Need to reboot the iPhone t
         ]
       }
 ```
+
+# Raspberry PI 3B ( Stretch ) and the WaveShare RPi Camera (H)
+
+This configuration uses the `copy` codec for streaming but with a downside that you must specific the target video resolution for your iOS/MacOS device by updating the `video_size` parameter. The resolution in the example below only works for iPads and MacOS.
+
+## config.json
+```json
+      {
+            "cameras": [
+                {
+                    "name": "Pi 3B Camera",
+                    "motion": true,
+                    "switches": true,
+                    "videoConfig": {
+                        "source": "-re -r 30 -video_size 1280x720 -f video4linux2 -input_format h264 -i /dev/video0 -copyts",
+                        "stillImageSource": "-video_size 1280x720 -f video4linux2 -i /dev/video0 -ss 1.5",
+                        "maxStreams": 2,
+                        "maxFPS": 30,
+                        "vcodec": "copy",
+                        "audio": false,
+                        "vflip": false,
+                        "hflip": false,
+                        "debug": true
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        }
+```
+
+## Notes
+The `-copyts` ffmpeg command can be complimented with the `-timestamps abs` command if for some reason streaming doesn't work.
+
 # IeGeek IP camera with Raspberry Pi 3 Model B
 
 You can also use "rtsp://ip-address/11" for HQ-Stream.
