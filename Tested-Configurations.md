@@ -1089,7 +1089,7 @@ Still image sometimes don't refresh in homekit App : Need to reboot the iPhone t
 
 # Raspberry PI 3B ( Stretch ) and the WaveShare RPi Camera (H)
 
-This configuration uses the `copy` codec for streaming but with a downside that you must specific the target video resolution for your iOS/MacOS device by updating the `video_size` parameter. The resolution in the example below only works for iPads and MacOS.
+This configuration uses the `copy` codec for streaming with much higher quality but with a downside that you must specify the target video resolution for your iOS/MacOS device by updating the `video_size` parameter. The resolution in the example below has been tested to work for iPhone, iPad and MacOS. It is confirmed not to work for Apple Watch.
 
 ## config.json
 ```json
@@ -1100,8 +1100,8 @@ This configuration uses the `copy` codec for streaming but with a downside that 
                     "motion": true,
                     "switches": true,
                     "videoConfig": {
-                        "source": "-re -r 30 -video_size 1280x720 -f video4linux2 -input_format h264 -i /dev/video0 -copyts",
-                        "stillImageSource": "-video_size 1280x720 -f video4linux2 -i /dev/video0 -ss 1.5",
+                        "source": "-re -r 30 -video_size 1920x1080 -f video4linux2 -input_format h264 -i /dev/video0 -copyts -timestamps abs",
+                        "stillImageSource": "-video_size 1920x1080 -f video4linux2 -i /dev/video0 -ss 1.5",
                         "maxStreams": 2,
                         "maxFPS": 30,
                         "vcodec": "copy",
@@ -1117,7 +1117,7 @@ This configuration uses the `copy` codec for streaming but with a downside that 
 ```
 
 ## Notes
-The `-copyts` ffmpeg command can be complimented with the `-timestamps abs` command if for some reason streaming doesn't work.
+The `-timestamps abs` ffmpeg command can be removed if for some reason streaming doesn't work.
 
 # IeGeek IP camera with Raspberry Pi 3 Model B
 
