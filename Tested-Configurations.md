@@ -83,8 +83,9 @@
    * [Raspberry PI Zero W ( Jessie ) and official CAMERA MODULE V2](#raspberry-pi-zero-w--jessie--and-official-camera-module-v2)
       * [config.json (credits <a href="https://github.com/KhaosT/homebridge-camera-ffmpeg/issues/22">@GeorgViehoever </a>)](#configjson-credits-georgviehoever-)
    * [Raspberry PI 3B ( Stretch ) and the WaveShare RPi Camera (H)](#raspberry-pi-3b--stretch--and-the-waveshare-rpi-camera-h)
-      * [config.json](#configjson-27)
-      * [notes](#notes-3)
+      * [config.json - copy video codec](#configjson---copy-video-codec)
+      * [config.json - h264 video codec](#configjson---h264-video-codec)
+      * [config.json - h264_omx video codec](#configjson---h264_omx-video-codec)
    * [IeGeek IP camera with Raspberry Pi 3 Model B](#iegeek-ip-camera-with-raspberry-pi-3-model-b)
       * [config.json](#configjson-24)
    * [DBPOWER MEYE-155303-FBACE IPCAM with Raspberry Pi 3 Model B](#dbpower-meye-155303-fbace-ipcam-with-raspberry-pi-3-model-b)
@@ -1089,9 +1090,18 @@ Still image sometimes don't refresh in homekit App : Need to reboot the iPhone t
 
 # Raspberry PI 3B ( Stretch ) and the WaveShare RPi Camera (H)
 
-This configuration uses the `copy` codec for streaming with much higher quality but with a downside that you must specify the target video resolution for your iOS/MacOS device by updating the `video_size` parameter. The resolution in the example below has been tested to work for iPhone, iPad and MacOS. It is confirmed not to work for Apple Watch.
+Configurations using the following video codec as per the `vcodec` parameter:
+- `copy` codec for streaming with much higher quality but with a downside that you must specify the target video resolution for your iOS/MacOS device by updating the `video_size` parameter. This seems to work intermittently for some reason. 
+- `h264` codec for streaming with good quality but using more processor power
+- `h264_omx` codec for streaming with minimal processing power but with lower quality
 
-## config.json
+## config.json - copy video codec 
+
+The resolution in the example configuration below has been tested to work for iPhone, iPad and MacOS. It is confirmed not to work for Apple Watch. 
+
+The `-timestamps abs` ffmpeg command can be removed if for some reason streaming doesn't work - which is intermittent.
+
+
 ```json
       {
             "cameras": [
@@ -1116,8 +1126,59 @@ This configuration uses the `copy` codec for streaming with much higher quality 
         }
 ```
 
-## Notes
-The `-timestamps abs` ffmpeg command can be removed if for some reason streaming doesn't work.
+## config.json - h264 video codec
+
+```json
+      {
+            "cameras": [
+                {
+                    "name": "Pi 3B Camera",
+                    "motion": true,
+                    "switches": true,
+                    "videoConfig": {
+                        "source": "-re -r 30 -video_size 1920x1080 -f video4linux2 -input_format h264 -i /dev/video0 -crf 18 -threads 3",
+                        "stillImageSource": "-video_size 1920x1080 -f video4linux2 -i /dev/video0 -ss 1.5",
+                        "maxStreams": 2,
+                        "maxFPS": 30,
+                        "vcodec": "h264",
+                        "audio": false,
+                        "vflip": false,
+                        "hflip": false,
+                        "debug": true
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        }
+```
+
+## config.json - h264_omx video codec 
+
+```json
+      {
+            "cameras": [
+                {
+                    "name": "Pi 3B Camera",
+                    "motion": true,
+                    "switches": true,
+                    "videoConfig": {
+                        "source": "-re -r 30 -video_size 1920x1080 -f video4linux2 -input_format h264 -i /dev/video0",
+                        "stillImageSource": "-video_size 1920x1080 -f video4linux2 -i /dev/video0 -ss 1.5",
+                        "maxStreams": 2,
+                        "maxFPS": 30,
+                        "maxBitrate": 500000000,
+                        "vcodec": "h264_omx",
+                        "audio": false,
+                        "vflip": false,
+                        "hflip": false,
+                        "debug": true
+                    }
+                }
+            ],
+            "platform": "Camera-ffmpeg"
+        }
+```
+
 
 # IeGeek IP camera with Raspberry Pi 3 Model B
 
