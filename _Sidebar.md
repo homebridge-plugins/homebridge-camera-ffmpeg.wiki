@@ -1,10 +1,10 @@
 [[Home]]
 
-## Motion
-- [[Switches|iOS 13 and Photo Notifications]]
-- [[MQTT|MQTT Motion]]
-- [[HTTP|HTTP Motion]]
-- [[Plugins|Motion Plugins]]
+## Automation
+- [[Switch-based|iOS 13 and Photo Notifications]]
+- [[MQTT-based|MQTT Motion]]
+- [[HTTP-based|HTTP Motion]]
+- [[Helper Plugins|Motion Plugins]]
 
 ## Tested Configurations
 - [[Tested Configurations]]
