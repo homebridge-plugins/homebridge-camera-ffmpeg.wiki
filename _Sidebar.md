@@ -7,12 +7,8 @@
 - [[Helper Plugins|Motion Plugins]]
 
 ## Tested Configurations
-- [[Tested Configurations]]
-- [[CNB IVP4030VR via RPI Model B]]
-- [[Xiaomi Xiaofang 1S on Raspberry Pi3b|Fix Live Stream vcodec copy on Raspberry Pi3b  (maybe also for Pi2 etc)]]
-- [[Logithech C525 USB camera and Raspberry Pi 3]]
-- [[Reolink camera with better picture|Reolink camera with better picture (rtmp) and audio (Ffmpeg tutorial)]]
-- [[Surveillance Station|Surveillance Station   Tested Configuration]]
+- [Tested Configurations](https://sunoo.github.io/homebridge-camera-ffmpeg/)
+- [Contributing](https://sunoo.github.io/homebridge-camera-ffmpeg/contributing/)
 
 ## Obsolete
 - [[Uploading Snapshots to Google]]
