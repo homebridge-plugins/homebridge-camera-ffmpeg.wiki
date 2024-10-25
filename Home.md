@@ -1,1 +1,1 @@
-# This wiki has been moved to [a GitHub Pages site](https://sunoo.github.io/homebridge-camera-ffmpeg/).
+# This wiki has been moved to [a GitHub Pages site](https://homebridge-plugins.github.io/homebridge-camera-ffmpeg/).
